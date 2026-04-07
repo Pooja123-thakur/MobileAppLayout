@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisaPath — Complete Wireframes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#F0EFE9;--surface:#FAFAF8;--border:#D8D6CE;--text:#1A1A18;
+  --sub:#7A7870;--light:#B8B5AB;--accent:#2A2A28;--pill:#E4E2DA;
+  --white:#FFFFFF;--r:14px;--rsm:8px;--success:#22c55e;--warning:#f59e0b;--error:#ef4444;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#1E1E1C;min-height:100vh;padding:20px 16px 60px;}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%{opacity:1;}50%{opacity:.5;}100%{opacity:1;}}
+@keyframes slideDown{from{opacity:0;max-height:0;}to{opacity:1;max-height:500px;}}
+
+/* TOP NAV */
+.topbar{position:sticky;top:0;z-index:1000;background:#1E1E1C;border-bottom:1px solid rgba(240,239,233,0.1);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:24px;padding:20px 16px 16px;border-radius:0 0 12px 12px;box-shadow:0 2px 16px rgba(0,0,0,0.3);}
+.app-brand{color:#F0EFE9;font-size:14px;font-weight:800;letter-spacing:-0.01em;}
+.app-brand span{opacity:0.4;font-weight:400;}
+.nav-pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 4px;max-width:calc(100vw - 240px);scroll-behavior:smooth;border-radius:8px;flex:1;}
+.nav-pills::-webkit-scrollbar{display:none;}
+.nav-group{display:flex;gap:4px;align-items:center;position:relative;}
+.nav-group:not(:last-child)::after{content:'';display:block;width:1px;height:16px;background:rgba(240,239,233,0.2);margin:0 8px;border-radius:1px;}
+.nav-group-label{font-size:9px;color:rgba(240,239,233,0.4);font-weight:600;text-transform:uppercase;letter-spacing:.08em;position:absolute;top:-18px;left:0;white-space:nowrap;}
+.np{background:rgba(240,239,233,0.08);color:rgba(240,239,233,0.6);border:1px solid rgba(240,239,233,0.12);border-radius:20px;padding:6px 14px;font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .18s ease;font-weight:500;white-space:nowrap;flex-shrink:0;min-width:fit-content;position:relative;}
+.np:hover{background:rgba(240,239,233,0.15);color:rgba(240,239,233,0.8);transform:translateY(-1px);box-shadow:0 2px 8px rgba(240,239,233,0.1);}
+.np.on{background:#F0EFE9;color:#1E1E1C;border-color:#F0EFE9;font-weight:700;transform:translateY(-1px);box-shadow:0 2px 8px rgba(240,239,233,0.15);animation:pulse-on .3s ease;}
+
+/* Tab activation animation */
+@keyframes pulse-on {
+  0% {transform:scale(1) translateY(0);}
+  50% {transform:scale(1.02) translateY(-2px);}
+  100% {transform:scale(1) translateY(-1px);}
+}
+.np:focus{outline:2px solid rgba(240,239,233,0.5);outline-offset:2px;}
+.np::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;border-radius:20px;opacity:0;transition:opacity .18s ease;}
+.np.on::before{background:linear-gradient(135deg, rgba(240,239,233,0.1), rgba(240,239,233,0.05));opacity:1;}
+
+/* Responsive Navigation */
+@media (max-width: 768px) {
+  .topbar{flex-wrap:wrap;gap:10px;padding:14px 12px;}
+  .nav-pills{max-width:calc(100% - 50px);padding:4px 0;}
+  .app-brand{font-size:12px;}
+  .nav-group-label{display:none;} /* Hide labels on mobile for cleaner look */
+}
+
+@media (max-width: 480px) {
+  .nav-group{gap:2px;}
+  .nav-group:not(:last-child)::after{margin:0 4px;}
+  .np{padding:5px 10px;font-size:10px;}
+}
+
+/* SECTION */
+.section{display:none;}
+.section.on{display:block;animation:fadeIn .3s ease;}
+.sec-label{color:rgba(240,239,233,0.35);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;}
+
+/* PHONES ROW */
+.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;}
+.phone-wrap{position:relative;margin-bottom:44px;}
+.phone{width:260px;background:var(--surface);border-radius:36px;border:2.5px solid var(--border);overflow:hidden;position:relative;flex-shrink:0;box-shadow:0 24px 64px rgba(0,0,0,.5),0 4px 16px rgba(0,0,0,.3);transition:transform .3s ease;}
+.phone:hover{transform:translateY(-2px);}
+.notch{width:72px;height:20px;background:#111;border-radius:0 0 12px 12px;margin:0 auto;position:relative;z-index:5;}
+.pc{padding:8px 14px 80px;overflow-y:auto;scrollbar-width:none;max-height:560px;}
+.pc::-webkit-scrollbar{display:none;}
+.plabel{position:absolute;bottom:-30px;left:0;right:0;text-align:center;color:rgba(240,239,233,.45);font-size:10.5px;font-weight:600;letter-spacing:.04em;}
+
+/* BOTTOM NAV */
+.bnav{position:sticky;bottom:0;background:var(--white);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:flex-end;padding:8px 0 5px;margin:0 -14px;overflow:visible;}
+.bi{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;transition:all .2s ease;padding:5px;}
+.bi:active{transform:scale(.95);}
+.bico{width:22px;height:22px;background:var(--pill);border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all .2s ease;}
+.bico:hover{background:var(--light);}
+.bico.on{background:var(--accent);}
+.bico.on .bdot{background:var(--surface);}
+.bdot{width:8px;height:8px;background:var(--sub);border-radius:2px;}
+.blab{font-size:8px;color:var(--sub);font-weight:500;transition:color .2s ease;}
+.blab.on{color:var(--accent);font-weight:700;}
+
+/* SHARED */
+.stitle{font-size:15px;font-weight:800;color:var(--text);margin:6px 0 2px;}
+.ssub{font-size:10px;color:var(--sub);margin-bottom:10px;}
+.card{background:var(--white);border-radius:var(--r);padding:12px;margin-bottom:8px;border:1px solid var(--border);transition:all .2s ease;cursor:pointer;}
+.card:hover{border-color:var(--sub);box-shadow:0 4px 12px rgba(0,0,0,0.08);}
+.card:active{transform:scale(.98);}
+.card:disabled,.card.disabled{opacity:.6;cursor:not-allowed;}
+.flat{background:var(--pill);border-radius:var(--rsm);padding:10px 12px;margin-bottom:6px;transition:all .2s ease;}
+.flat:hover{background:#deddcc;}
+.bp{background:var(--accent);color:var(--surface);border-radius:10px;padding:10px;text-align:center;font-size:11px;font-weight:700;margin-bottom:6px;cursor:pointer;transition:all .2s ease;border:none;font-family:inherit;}
+.bp:hover{background:#464542;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+.bp:active{transform:translateY(0);box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+.bp:disabled,.bp.disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.bp.loading::after{content:'';animation:pulse 1s infinite;}
+.bs{background:var(--pill);color:var(--text);border-radius:10px;padding:9px;text-align:center;font-size:11px;font-weight:600;margin-bottom:6px;cursor:pointer;transition:all .2s ease;border:none;font-family:inherit;}
+.bs:hover{background:#d9d7cd;}
+.bs:active{transform:scale(.98);}
+.bo{border:1.5px solid var(--border);border-radius:10px;padding:9px;text-align:center;font-size:11px;font-weight:600;color:var(--text);margin-bottom:6px;cursor:pointer;transition:all .2s ease;background:transparent;font-family:inherit;}
+.bo:hover{border-color:var(--sub);background:rgba(0,0,0,0.02);}
+.bo:active{transform:scale(.98);}
+.bg{text-align:center;font-size:10px;color:var(--sub);padding:6px;cursor:pointer;transition:color .2s ease;}
+.bg:hover{color:var(--text);}
+.tag{display:inline-block;background:var(--pill);border-radius:20px;padding:3px 8px;font-size:9px;font-weight:600;color:var(--sub);margin:2px 2px 2px 0;transition:all .2s ease;}
+.tag:hover{background:#deddcc;}
+.tg-dk{background:var(--accent);color:var(--surface);}
+.tg-dk:hover{opacity:.9;}
+.tg-w{background:#FFF3CD;color:#856404;}
+.tg-s{background:#D4EDDA;color:#155724;}
+.tg-er{background:#FFE0E0;color:#C53030;}
+.div{height:1px;background:var(--border);margin:8px 0;}
+.rbet{display:flex;align-items:center;justify-content:space-between;}
+.rst{display:flex;align-items:center;gap:8px;}
+.av{width:28px;height:28px;background:var(--pill);border-radius:50%;flex-shrink:0;cursor:pointer;transition:all .2s ease;}
+.av:hover{background:var(--light);}
+.avlg{width:42px;height:42px;background:var(--pill);border-radius:50%;flex-shrink:0;}
+.flag{width:22px;height:16px;background:var(--pill);border-radius:3px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.inp{background:var(--pill);border-radius:var(--rsm);padding:9px 10px;margin-bottom:6px;font-size:10px;color:var(--sub);border:1px solid transparent;transition:all .2s ease;font-family:inherit;}
+.inp:hover{border-color:var(--border);}
+.inp:focus{outline:none;border-color:var(--accent);background:var(--white);}
+.inplb{font-size:9px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px;}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;}
+.chip{background:var(--pill);border-radius:20px;padding:4px 10px;font-size:9.5px;font-weight:600;color:var(--sub);white-space:nowrap;cursor:pointer;transition:all .2s ease;border:1px solid transparent;user-select:none;}
+.chip:hover{background:#deddcc;border-color:var(--light);}
+.chip.on{background:var(--accent);color:var(--surface);border-color:var(--accent);}
+.tabs{display:flex;background:var(--pill);border-radius:8px;padding:3px;margin-bottom:10px;}
+.tab{flex:1;text-align:center;padding:5px 3px;font-size:9px;font-weight:600;color:var(--sub);border-radius:6px;cursor:pointer;transition:all .2s ease;user-select:none;}
+.tab:hover{background:rgba(0,0,0,0.03);}
+.tab.on{background:var(--white);color:var(--text);font-weight:700;}
+.lrow{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:all .2s ease;}
+.lrow:hover{background:rgba(0,0,0,0.02);}
+.lrow:last-child{border-bottom:none;}
+.chv{width:6px;height:6px;border-right:1.5px solid var(--light);border-top:1.5px solid var(--light);transform:rotate(45deg);}
+.note{font-size:9px;color:var(--sub);font-family:'DM Mono',monospace;background:var(--pill);border-radius:4px;padding:2px 7px;display:inline-block;margin-top:2px;border:1px solid transparent;}
+.step-bars{display:flex;gap:4px;margin-bottom:12px;}
+.sb{flex:1;height:3px;background:var(--pill);border-radius:2px;transition:background .3s ease;}
+.sb.d{background:var(--accent);}
+.sb.a{background:var(--accent);opacity:.5;}
+.alert{background:#FFF8E6;border:1px solid #F4D87A;border-radius:var(--rsm);padding:9px 10px;margin-bottom:6px;display:flex;gap:8px;animation:slideDown .3s ease;}
+.aico{width:16px;height:16px;background:#F4D87A;border-radius:4px;flex-shrink:0;}
+.atxt{font-size:9.5px;color:#7A5C00;font-weight:500;line-height:1.4;}
+.news-slider{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.news-slider::-webkit-scrollbar{display:none;}
+.news-card{min-width:170px;background:var(--pill);border-radius:16px;padding:10px;border:1px solid var(--border);box-shadow:0 10px 18px rgba(0,0,0,0.05);flex-shrink:0;}
+.news-card:hover{transform:translateY(-1px);}
+.score-c{width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--accent) 0% 72%,var(--pill) 72% 100%);display:flex;align-items:center;justify-content:center;transition:transform .3s ease;}
+.score-c:hover{transform:scale(1.05);}
+.score-i{width:42px;height:42px;border-radius:50%;background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.snum{font-size:12px;font-weight:800;color:var(--text);line-height:1;}
+.spct{font-size:7px;color:var(--sub);font-weight:600;}
+.otp-row{display:flex;gap:6px;justify-content:center;margin:10px 0;}
+.otp{width:32px;height:38px;background:var(--pill);border-radius:8px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;font-family:'DM Mono',monospace;color:var(--text);cursor:text;transition:all .2s ease;}
+.otp:focus{outline:none;border-color:var(--accent);}
+.otp.c{border-color:var(--accent);background:var(--white);}
+.soc{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--border);border-radius:10px;padding:9px;margin-bottom:6px;font-size:11px;font-weight:600;color:var(--text);cursor:pointer;transition:all .2s ease;background:var(--white);}
+.soc:hover{border-color:var(--sub);background:var(--pill);}
+.sico{width:16px;height:16px;background:var(--pill);border-radius:4px;}
+.qg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;}
+.qb{background:var(--pill);border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .2s ease;border:1px solid transparent;}
+.qb:hover{border-color:var(--sub);transform:translateY(-1px);}
+.qico{width:24px;height:24px;background:var(--border);border-radius:8px;margin:0 auto 5px;transition:background .2s ease;}
+.qlab{font-size:8.5px;font-weight:600;color:var(--sub);}
+.cc{background:var(--white);border-radius:var(--r);padding:11px 12px;margin-bottom:8px;border:1px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .2s ease;}
+.cc:hover{border-color:var(--sub);box-shadow:0 4px 12px rgba(0,0,0,0.08);transform:translateY(-1px);}
+.cc:active{transform:translateY(0);}
+.cflag{width:32px;height:24px;background:var(--pill);border-radius:4px;border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.cname{font-size:11px;font-weight:700;color:var(--text);}
+.cmeta{font-size:9px;color:var(--sub);margin-top:2px;}
+.crate{font-size:12px;font-weight:800;color:var(--text);}
+.crlab{font-size:8px;color:var(--sub);}
+.ebar{height:8px;background:var(--pill);border-radius:4px;margin:6px 0;overflow:hidden;transition:width .3s ease;}
+.efill{height:100%;background:var(--accent);border-radius:4px;transition:width .3s ease;}
+.tl{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start;}
+.tdot{width:18px;height:18px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tdot-e{width:18px;height:18px;border-radius:50%;background:var(--pill);border:2px solid var(--border);flex-shrink:0;}
+.tdot-a{width:18px;height:18px;border-radius:50%;background:var(--white);border:3px solid var(--accent);flex-shrink:0;}
+.tline{width:2px;height:24px;background:var(--accent);margin:0 auto;}
+.tline-e{width:2px;height:24px;background:var(--border);margin:0 auto;}
+.doc-c{display:flex;align-items:center;gap:10px;background:var(--white);border-radius:var(--rsm);padding:10px 12px;margin-bottom:6px;border:1px solid var(--border);transition:all .2s ease;cursor:pointer;}
+.doc-c:hover{border-color:var(--sub);background:var(--pill);}
+.dico{width:30px;height:34px;background:var(--pill);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--sub);font-weight:700;}
+.dname{font-size:10.5px;font-weight:600;color:var(--text);}
+.dmeta{font-size:9px;color:var(--sub);margin-top:1px;}
+.chat-ai{background:var(--pill);border-radius:12px 12px 12px 3px;padding:9px 11px;font-size:10px;color:var(--text);margin-bottom:8px;max-width:88%;line-height:1.5;animation:fadeIn .3s ease;}
+.chat-u{background:var(--accent);border-radius:12px 12px 3px 12px;padding:9px 11px;font-size:10px;color:var(--surface);margin-bottom:8px;max-width:88%;line-height:1.5;margin-left:auto;animation:fadeIn .3s ease;}
+.chat-bar{display:flex;gap:6px;align-items:center;background:var(--pill);border-radius:20px;padding:8px 10px;margin-top:6px;border:1px solid transparent;transition:all .2s ease;}
+.chat-bar:hover{border-color:var(--border);}
+.chat-bar:focus-within{border-color:var(--accent);}
+.chat-ph{flex:1;font-size:10px;color:var(--light);}
+.chat-s{width:22px;height:22px;background:var(--accent);border-radius:50%;flex-shrink:0;cursor:pointer;transition:all .2s ease;}
+.chat-s:hover{opacity:.8;transform:scale(1.1);}
+.modal-bg{background:rgba(26,26,24,.65);border-radius:34px;position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;z-index:10;animation:fadeIn .3s ease;}
+.modal{background:var(--white);border-radius:20px;padding:16px;width:100%;animation:slideDown .3s ease;}
+.modal-h{width:32px;height:3px;background:var(--border);border-radius:2px;margin:0 auto 12px;}
+.pr{display:flex;justify-content:space-between;font-size:10px;color:var(--sub);padding:5px 0;}
+.pr.tot{font-size:12px;font-weight:700;color:var(--text);border-top:1px solid var(--border);margin-top:4px;padding-top:8px;}
+.pico{width:28px;height:28px;background:var(--pill);border-radius:8px;flex-shrink:0;cursor:pointer;transition:all .2s ease;}
+.pico:hover{background:var(--light);}
+.pi{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:all .2s ease;}
+.pi:hover{background:rgba(0,0,0,0.02);}
+.pi:last-child{border-bottom:none;}
+.tog-on{width:28px;height:16px;background:var(--accent);border-radius:8px;cursor:pointer;transition:all .2s ease;position:relative;}
+.tog-on::after{content:'';position:absolute;width:12px;height:12px;background:var(--white);border-radius:6px;top:2px;right:2px;transition:all .2s ease;}
+.tog-on:hover{opacity:.9;}
+.tog-off{width:28px;height:16px;background:var(--pill);border-radius:8px;border:1px solid var(--border);cursor:pointer;transition:all .2s ease;position:relative;}
+.tog-off::after{content:'';position:absolute;width:12px;height:12px;background:var(--text);border-radius:6px;top:1px;left:2px;opacity:.3;transition:all .2s ease;}
+.tog-off:hover{border-color:var(--sub);}
+.cp-col{flex:1;text-align:center;}
+.cp-val{font-size:10px;font-weight:700;color:var(--text);}
+.cp-lab{font-size:8px;color:var(--sub);}
+.cp-row{display:flex;padding:6px 0;border-bottom:1px solid var(--border);align-items:center;}
+.cp-met{font-size:9px;color:var(--sub);width:70px;flex-shrink:0;font-weight:600;}
+
+/* FILTER CONTROLS */
+.filter-group{background:var(--pill);border-radius:var(--rsm);padding:8px;margin-bottom:8px;overflow:hidden;animation:slideDown .3s ease;}
+.filter-label{font-size:9px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+.filter-toggle{display:inline-block;transition:transform .2s ease;}
+.filter-toggle.open{transform:rotate(180deg);}
+.filter-options{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;max-height:500px;overflow:hidden;transition:max-height .3s ease, opacity .3s ease;}
+.filter-options > .chip{margin-bottom:6px;}
+.filter-options.collapsed{max-height:0;opacity:0;}
+.range-slider{width:100%;height:4px;background:var(--border);border-radius:2px;margin:8px 0;cursor:pointer;position:relative;}
+.range-slider .fill{height:100%;background:var(--accent);border-radius:2px;transition:width .2s ease;}
+.sort-control{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap;}
+.sort-btn{flex:1;background:var(--white);border:1px solid var(--border);border-radius:6px;padding:6px;text-align:center;font-size:9px;font-weight:600;cursor:pointer;transition:all .2s ease;min-width:80px;}
+.sort-btn:hover{border-color:var(--accent);}
+.sort-btn.active{background:var(--accent);color:var(--white);border-color:var(--accent);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .row{gap:12px;justify-content:center;}
+  .phone{width:100%;max-width:320px;margin:0 auto;}
+  .nav-pills{gap:3px;max-width:600px;overflow-x:auto;padding-bottom:5px;}
+  .np{padding:4px 8px;font-size:10px;white-space:nowrap;flex-shrink:0;}
+  .topbar{margin-bottom:12px;gap:6px;flex-direction:column;align-items:flex-start;}
+  .app-brand{font-size:13px;}
+  .section{padding:0 8px;}
+}
+@media(max-width:480px){
+  body{padding:12px 8px 50px;}
+  .phone{width:100%;min-width:280px;}
+  .topbar{flex-direction:column;gap:8px;padding:8px 0;}
+  .nav-pills{width:100%;flex-wrap:wrap;gap:3px;}
+  .np{flex:1;min-width:70px;font-size:9px;padding:3px 6px;}
+  .row{flex-direction:column;gap:8px;}
+  .phone-wrap{margin-bottom:24px;}
+  .plabel{font-size:9px;bottom:-22px;}
+  .stitle{font-size:13px;}
+  .ssub{font-size:9px;}
+  .tabs{flex-wrap:wrap;}
+  .tab{font-size:8px;padding:4px 2px;}
+}
+@media(max-width:360px){
+  body{padding:10px 6px 45px;}
+  .phone{width:100%;max-width:100%;}
+  .pc{padding:6px 10px 70px;}
+  .topbar{padding:4px 0;}
+  .app-brand{font-size:12px;}
+  .np{font-size:8px;padding:3px 5px;}
+  .stitle{font-size:12px;}
+  .ssub{font-size:8px;}
+  .card{padding:8px;}
+  .flat{padding:8px 10px;}
+  .filter-group{padding:6px;}
+  .sort-control{gap:3px;}
+}
+
+/* ACCESSIBILITY */
+a, button, [role="button"]{outline:2px solid transparent;outline-offset:2px;transition:outline .2s ease;}
+a:focus, button:focus, [role="button"]:focus{outline:2px solid var(--accent);outline-offset:2px;}
+input:focus, textarea:focus, select:focus{outline:2px solid var(--accent);outline-offset:-2px;}
+.chip:focus, .tab:focus, .lrow:focus{outline:2px solid var(--accent);outline-offset:-2px;}
+
+/* REDUCED MOTION */
+@media(prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+}
+
+/* DARK MODE SUPPORT */
+@media(prefers-color-scheme: dark){
+  body{background:#0d0d0c;}
+  .phone{box-shadow:0 24px 64px rgba(0,0,0,.8),0 4px 16px rgba(0,0,0,.6);}
+}
+
+/* PRINT FRIENDLY */
+@media print{
+  .topbar, .bnav, .np, .nav-pills{display:none;}
+  body{background:white;padding:0;}
+  .phone{border:none;box-shadow:none;width:100%;}
+}
+
+
+/* SPLASH */
+.splash{background:var(--accent);min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px 30px;}
+.sp-logo{width:52px;height:52px;background:rgba(240,239,233,.15);border-radius:16px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;animation:pulse 2s infinite;}
+.sp-li{width:28px;height:28px;background:var(--surface);border-radius:8px;}
+.sp-title{color:var(--surface);font-size:20px;font-weight:800;letter-spacing:-.02em;}
+.sp-tag{color:rgba(240,239,233,.5);font-size:10px;margin:4px 0 36px;text-align:center;}
+.sp-btn{width:100%;background:var(--surface);color:var(--accent);border-radius:12px;padding:11px;text-align:center;font-size:12px;font-weight:700;margin-bottom:8px;cursor:pointer;transition:all .2s ease;border:none;font-family:inherit;}
+.sp-btn:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,0.2);}
+.sp-btn:active{transform:translateY(0);}
+.sp-out{width:100%;border:1.5px solid rgba(240,239,233,.3);color:var(--surface);border-radius:12px;padding:11px;text-align:center;font-size:12px;font-weight:600;margin-bottom:8px;cursor:pointer;transition:all .2s ease;background:transparent;font-family:inherit;}
+.sp-out:hover{border-color:var(--surface);background:rgba(240,239,233,.1);}
+.sp-gh{color:rgba(240,239,233,.4);font-size:10.5px;text-align:center;padding:8px;cursor:pointer;transition:color .2s ease;}
+.sp-gh:hover{color:rgba(240,239,233,.7);}
+
+/* STATUS BADGES */
+.status-badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
+.status-success{background:#D4EDDA;color:#155724;}
+.status-warning{background:#FFF3CD;color:#856404;}
+.status-error{background:#FFE0E0;color:#C53030;}
+.status-pending{background:#E3F2FD;color:#1565C0;}
+
+/* LOADING INDICATOR */
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid var(--pill);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* TOPBAR PROFILE AVATAR */
+.tb-avatar{width:34px;height:34px;border-radius:50%;background:rgba(240,239,233,0.15);border:2px solid rgba(240,239,233,0.28);cursor:pointer;transition:all .2s ease;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+.tb-avatar:hover{background:rgba(240,239,233,0.28);border-color:rgba(240,239,233,0.55);transform:scale(1.06);}
+.tb-avatar:active{transform:scale(0.96);}
+.tb-avatar-inner{width:18px;height:18px;background:rgba(240,239,233,0.35);border-radius:50%;}
+.tb-avatar::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:22px;height:10px;background:rgba(240,239,233,0.2);border-radius:12px 12px 0 0;}
+
+/* CENTER BOTTOM TAB — Check Eligibility */
+.bi-center{position:relative;}
+.bi-center .bico{width:36px;height:36px;border-radius:50%;background:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,0.2);margin-bottom:1px;}
+.bi-center .bico .bdot{width:10px;height:10px;background:var(--surface);border-radius:50%;}
+.bi-center .bico.on{background:var(--accent);opacity:.85;}
+.bi-center .blab{font-size:6.5px;font-weight:700;color:var(--accent);letter-spacing:.01em;}
+.bi-center .blab.on{color:var(--accent);}
+
+/* EXPLORER — filter & category alignment */
+.filter-group{background:var(--pill);border-radius:var(--rsm);padding:8px 10px;margin-bottom:8px;overflow:hidden;animation:slideDown .3s ease;}
+.filter-options{display:flex;gap:6px;flex-wrap:wrap;padding-top:4px;}
+.filter-options.collapsed{max-height:0;opacity:0;padding-top:0;}
+.sort-control{display:flex;gap:5px;margin-bottom:8px;}
+
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="app-brand">VisaPath <span>· Mobile Wireframes</span></div>
+  <div class="nav-pills">
+    <!-- Authentication Flow -->
+    <div class="nav-group">
+      <div class="nav-group-label">Auth</div>
+      <button class="np on" onclick="show('auth',this)">Auth</button>
+      <button class="np" onclick="show('guest',this)">Guest</button>
+      <button class="np" onclick="show('setup',this)">Profile Setup</button>
+    </div>
+    
+    <!-- Core App Features -->
+    <div class="nav-group">
+      <div class="nav-group-label">Core</div>
+      <button class="np" onclick="show('home',this)">Home</button>
+      <button class="np" onclick="show('explorer',this)">Explorer</button>
+      <button class="np" onclick="show('details',this)">Country Details</button>
+      <button class="np" onclick="show('appts',this)">Appointments</button>
+      <button class="np" onclick="show('docs',this)">Documents</button>
+      <button class="np" onclick="show('chat',this)">AI Chat</button>
+    </div>
+    
+    <!-- Account & Settings -->
+    <div class="nav-group">
+      <div class="nav-group-label">Account</div>
+      <button class="np" onclick="show('advanced',this)">Advanced</button>
+      <button class="np" onclick="show('profile',this)">Profile</button>
+      <button class="np" onclick="show('citizenship',this)">Citizenship</button>
+      <button class="np" onclick="show('family',this)">Family</button>
+      <button class="np" onclick="show('alerts',this)">Alerts</button>
+    </div>
+    
+    <!-- Community & Info -->
+    <div class="nav-group">
+      <div class="nav-group-label">Community</div>
+      <button class="np" onclick="show('news',this)">News</button>
+      <button class="np" onclick="show('community',this)">Community</button>
+      <button class="np" onclick="show('reviews',this)">Reviews</button>
+      <button class="np" onclick="show('requirements',this)">Requirements</button>
+      <button class="np" onclick="show('privacy',this)">Privacy</button>
+      <button class="np" onclick="show('refund',this)">Refund</button>
+    </div>
+  </div>
+  <button class="tb-avatar" onclick="show('profile',document.querySelector('.np[onclick*=\'profile\']'))" aria-label="View Profile" title="Profile">
+    <div class="tb-avatar-inner"></div>
+  </button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     01 · AUTH FLOW
+══════════════════════════════════════════════ -->
+<div class="section on" id="auth">
+  <div class="sec-label">01 · Authentication Flow</div>
+  <div class="row">
+
+    <!-- SPLASH -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="splash">
+          <div class="sp-logo"><div class="sp-li"></div></div>
+          <div class="sp-title">VisaPath</div>
+          <div class="sp-tag">Your global visa companion.<br>Travel smarter, stress-free.</div>
+          <div style="width:100%">
+            <button class="sp-btn" onclick="submitForm(this)">Sign In</button>
+            <button class="sp-out" onclick="submitForm(this)">Create Account</button>
+            <div class="sp-gh" style="cursor:pointer;">Continue as Guest →</div>
+          </div>
+          <div style="margin-top:14px;font-size:9px;color:rgba(240,239,233,.25);text-align:center;">By continuing you agree to our Terms &amp; Privacy</div>
+        </div>
+      </div>
+      <div class="plabel">Splash Screen</div>
+    </div>
+
+    <!-- SIGN IN + OTP -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="stitle">Welcome back</div>
+          <div class="ssub">Sign in to continue your journey</div>
+          <button class="soc" style="border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)"><div class="sico"></div> Continue with Google</button>
+          <button class="soc" style="border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)"><div class="sico" style="background:#111;border-radius:4px;"></div> Continue with Apple</button>
+          <div style="display:flex;align-items:center;gap:8px;margin:8px 0;">
+            <div class="div" style="flex:1;margin:0;"></div>
+            <span style="font-size:9px;color:var(--light);">or</span>
+            <div class="div" style="flex:1;margin:0;"></div>
+          </div>
+          <div class="inplb">Email or Phone</div>
+          <input type="text" class="inp" value="user@email.com" placeholder="Email or phone"/>
+          <button class="bp" style="border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Send OTP</button>
+          <div class="note">CAPTCHA shown on suspicious attempts</div>
+          <div class="div"></div>
+          <div style="font-size:10px;color:var(--sub);text-align:center;margin-bottom:8px;">Enter 6-digit verification code</div>
+          <div class="otp-row">
+            <input type="text" class="otp" maxlength="1" value="4"/>
+            <input type="text" class="otp" maxlength="1" value="7"/>
+            <input type="text" class="otp c" maxlength="1"/>
+            <input type="text" class="otp" maxlength="1" style="color:var(--light);" placeholder="·"/>
+            <input type="text" class="otp" maxlength="1" style="color:var(--light);" placeholder="·"/>
+            <input type="text" class="otp" maxlength="1" style="color:var(--light);" placeholder="·"/>
+          </div>
+          <div style="font-size:9px;color:var(--sub);text-align:center;margin-bottom:10px;">Resend in 0:42</div>
+          <div class="bg" style="cursor:pointer;">Forgot Password?</div>
+        </div>
+      </div>
+      <div class="plabel">Sign In + OTP</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     02 · GUEST MODE
+══════════════════════════════════════════════ -->
+<div class="section" id="guest">
+  <div class="sec-label">02 · Guest Mode</div>
+  <div class="row">
+
+    <!-- GUEST ONBOARDING -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div style="display:flex;align-items:center;gap:6px;margin:5px 0 10px;">
+            <div style="font-size:9px;color:var(--sub);">Browsing as Guest</div>
+            <div class="tag">5 queries/day</div>
+          </div>
+          <div class="stitle">Quick setup</div>
+          <div class="ssub">Personalise results — takes 20 seconds</div>
+          <div class="inplb">Citizenship *</div>
+          <div class="inp rst"><div class="flag">🇮🇳</div><span>India</span></div>
+          <div class="inplb">Country of Residence *</div>
+          <div class="inp rst"><div class="flag">🇬🇧</div><span>United Kingdom</span></div>
+          <div class="inplb">Travel Purpose (optional)</div>
+          <div class="chips">
+            <div class="chip on">Tourism</div>
+            <div class="chip">Business</div>
+       
+          </div>
+          <button class="bp" style="border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Start Exploring</button>
+          <div class="div"></div>
+          <div class="card" style="background:#F5F3EE;">
+            <div style="font-size:9.5px;font-weight:700;margin-bottom:5px;">What you can access as a guest</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.7;">
+              ✓ Visa Explorer &amp; 190+ countries<br>
+              ✓ Requirements &amp; eligibility check<br>
+              ✓ AI Chat (5 queries/day)<br>
+              ✗ Booking appointments<br>
+              ✗ Document uploads &amp; payments<br>
+              ✗ Alerts &amp; saved progress
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="plabel">Guest Onboarding</div>
+    </div>
+
+    <!-- UPGRADE MODAL -->
+    <div class="phone-wrap">
+      <div class="phone" style="position:relative;">
+        <div class="notch"></div>
+        <div class="pc" style="opacity:.25;">
+          <div class="stitle">Book Appointment</div>
+          <div class="ssub">France — Schengen Tourist Visa</div>
+          <div class="inp">VFS Global — London</div>
+          <div class="cc"><div class="cflag">🇫🇷</div><div><div class="cname">Next slot: Tomorrow</div><div class="cmeta">10:00 AM · EC3N</div></div></div>
+        </div>
+        <div class="modal-bg">
+          <div class="modal">
+            <div class="modal-h"></div>
+            <div style="text-align:center;margin-bottom:12px;">
+              <div style="font-size:20px;margin-bottom:6px;">🔐</div>
+              <div style="font-size:13px;font-weight:800;color:var(--text);">Create a free account</div>
+              <div style="font-size:9.5px;color:var(--sub);margin-top:3px;">to book appointments &amp; more</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;">
+              <div class="rst"><div style="width:16px;height:16px;background:var(--pill);border-radius:4px;flex-shrink:0;"></div><span style="font-size:10px;">Save &amp; track all applications</span></div>
+              <div class="rst"><div style="width:16px;height:16px;background:var(--pill);border-radius:4px;flex-shrink:0;"></div><span style="font-size:10px;">Book slots &amp; make payments</span></div>
+              <div class="rst"><div style="width:16px;height:16px;background:var(--pill);border-radius:4px;flex-shrink:0;"></div><span style="font-size:10px;">Real-time visa slot alerts</span></div>
+              <div class="rst"><div style="width:16px;height:16px;background:var(--pill);border-radius:4px;flex-shrink:0;"></div><span style="font-size:10px;">Your AI chat history preserved</span></div>
+            </div>
+            <button class="bp" style="border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Sign Up — It's Free</button>
+            <button class="bs" style="border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">I already have an account</button>
+          </div>
+        </div>
+      </div>
+      <div class="plabel">Upgrade Modal</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     03 · PROFILE SETUP
+══════════════════════════════════════════════ -->
+<div class="section" id="setup">
+  <div class="sec-label">03 · Profile Setup — Registered Users (4 steps)</div>
+  <div class="row">
+
+    <!-- STEP 1 -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="step-bars">
+            <div class="sb d"></div><div class="sb a"></div><div class="sb"></div><div class="sb"></div>
+          </div>
+          <div class="stitle">Identity</div>
+          <div class="ssub">Step 2 of 4 · Your basic info</div>
+          <div class="inplb">Display Name</div>
+          <input type="text" class="inp" value="Arjun M." style="margin-bottom:6px;" placeholder="Display Name"/>
+          <div class="name-row" style="display:flex;gap:10px;flex-wrap:wrap;">
+            <div style="flex:1;">
+              <div class="inplb">First Name</div>
+              <input type="text" class="inp" value="Arjun" style="margin-bottom:6px;" placeholder="First Name"/>
+            </div>
+            <div style="flex:1;">
+              <div class="inplb">Last Name</div>
+              <input type="text" class="inp" value="Mehta" style="margin-bottom:6px;" placeholder="Last Name"/>
+            </div>
+          </div>
+          <div class="inplb">Citizenship</div>
+          <div class="inp" style="display:flex;gap:5px;flex-wrap:wrap;">
+            <div class="tag tg-dk">🇮🇳 India</div>
+            <div class="tag" style="cursor:pointer;background:rgba(0,0,0,0.03);transition:all .2s ease;" onmouseover="this.style.background='rgba(0,0,0,0.08)'" onmouseout="this.style.background='rgba(0,0,0,0.03)'">+ Add</div>
+          </div>
+          <div class="inplb">Country of Residence</div>
+          <input type="text" class="inp" value="United Kingdom" style="margin-bottom:6px;" placeholder="Country of Residence"/>
+          <div class="inplb">Passport</div>
+          <div style="background:var(--pill);border-radius:var(--rsm);height:52px;display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--border);margin-bottom:4px;">
+            <span style="font-size:9.5px;color:var(--light);cursor:pointer;">📷 Scan or upload passport</span>
+          </div>
+          <div class="note" style="margin-bottom:8px;">OCR auto-fills all fields · manually editable</div>
+          <button class="bp" style="border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Continue →</button>
+        </div>
+      </div>
+      <div class="plabel">Step 1: Identity</div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="step-bars">
+            <div class="sb d"></div><div class="sb d"></div><div class="sb a"></div><div class="sb"></div>
+          </div>
+          <div class="stitle">Financial Profile</div>
+          <div class="ssub">Step 3 of 4 · Calculates your eligibility score</div>
+          <div class="alert"><div class="aico"></div><div class="atxt">This info stays on-device to calculate your visa approval score. Never shared.</div></div>
+          <div class="inplb">Employment Type</div>
+          <div class="chips"><div class="chip on">Employed</div><div class="chip">Self-employed</div><div class="chip">Student</div><div class="chip">Retired</div></div>
+          <div class="inplb">Annual Income Range</div>
+          <div class="inp">£40,000 – £60,000</div>
+          <div class="inplb">Bank Balance Range</div>
+          <div class="inp">£10,000 – £25,000</div>
+          <div class="inplb">Previous Visa Rejections</div>
+          <div class="chips"><div class="chip on">None</div><div class="chip">1</div><div class="chip">2+</div></div>
+          <div class="inplb">Travel History (last 5 yrs)</div>
+          <div class="inp rst">
+            <div class="flag">🇫🇷</div><div class="flag">🇩🇪</div><div class="flag">🇺🇸</div>
+            <span style="font-size:9px;color:var(--sub);cursor:pointer;">+ Add</span>
+          </div>
+          <button class="bp" style="border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Continue →</button>
+        </div>
+      </div>
+      <div class="plabel">Step 2: Financial</div>
+    </div>
+
+    <!-- STEP 3: SCORE -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="step-bars">
+            <div class="sb d"></div><div class="sb d"></div><div class="sb d"></div><div class="sb a"></div>
+          </div>
+          <div class="stitle">Almost done! 🎉</div>
+          <div class="ssub">Step 4 of 4 · Travellers &amp; purpose</div>
+          <div class="card">
+            <div class="rbet">
+              <div class="rst"><div class="avlg"></div><div><div style="font-size:11px;font-weight:700;">Arjun Mehta</div><div style="font-size:9px;color:var(--sub);">Primary traveller</div></div></div>
+              <div class="tag tg-dk">You</div>
+            </div>
+          </div>
+          <div class="bo">+ Add family member (optional)</div>
+          <div class="inplb" style="margin-top:6px;">Purpose of Travel</div>
+          <div class="chips"><div class="chip on">Tourism</div><div class="chip">Business</div></div>
+          <div class="card" style="margin-top:8px;">
+            <div style="font-size:10px;font-weight:700;margin-bottom:8px;">Your Eligibility Score</div>
+            <div class="rbet">
+              <div class="score-c"><div class="score-i"><div class="snum">72</div><div class="spct">/100</div></div></div>
+              <div style="flex:1;margin-left:12px;">
+                <div style="font-size:9.5px;color:var(--sub);line-height:1.5;">Good profile! Add travel insurance &amp; bank statements to reach 85+</div>
+              </div>
+            </div>
+          </div>
+          <button class="bp" style="border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Go to Dashboard →</button>
+        </div>
+      </div>
+      <div class="plabel">Step 3: Score Ready</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     04 · HOME DASHBOARD
+══════════════════════════════════════════════ -->
+<div class="section" id="home">
+  <div class="sec-label">04 · Home Dashboard</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone" style="min-height:620px;">
+        <div class="notch"></div>
+        <div class="pc">
+          <!-- Greeting -->
+          <div class="rbet" style="margin:5px 0 10px;">
+            <div>
+              <div style="font-size:10px;color:var(--sub);">Good morning,</div>
+              <div style="font-size:16px;font-weight:800;color:var(--text);">Arjun 👋</div>
+            </div>
+            <div style="position:relative;">
+              <div class="av" style="width:34px;height:34px;"></div>
+              <div style="width:8px;height:8px;background:#E53E3E;border-radius:50%;position:absolute;top:0;right:0;border:1.5px solid var(--surface);"></div>
+            </div>
+          </div>
+          <!-- Hero eligibility card -->
+          <div class="card" style="background:var(--accent);border-color:var(--accent);margin-bottom:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-size:9px;color:rgba(240,239,233,.55);margin-bottom:4px;letter-spacing:.06em;">APPROVAL CHANCES</div>
+                <div style="font-size:26px;font-weight:900;color:var(--surface);line-height:1;">72%</div>
+                <div style="font-size:9px;color:rgba(240,239,233,.45);margin-top:4px;">Good · Add bank statements to boost →</div>
+              </div>
+              <div style="width:54px;height:54px;border-radius:50%;border:3px solid rgba(240,239,233,.25);display:flex;align-items:center;justify-content:center;">
+                <div style="width:36px;height:36px;border-radius:50%;border:3px solid rgba(240,239,233,.6);"></div>
+              </div>
+            </div>
+          </div>
+          <!-- Active application -->
+          <div class="rbet" style="margin-bottom:6px;">
+            <div style="font-size:10px;font-weight:700;">Active Application</div>
+            <div style="font-size:9px;color:var(--sub);">View all →</div>
+          </div>
+          <div class="card" style="margin-bottom:8px;">
+            <div class="rbet" style="margin-bottom:8px;">
+              <div class="rst"><div class="flag">🇫🇷</div><div><div style="font-size:10.5px;font-weight:700;">France — Schengen</div><div style="font-size:9px;color:var(--sub);">Tourist · Applied 3 Apr</div></div></div>
+              <div class="tag tg-w">Processing</div>
+            </div>
+            <!-- Timeline mini -->
+            <div style="display:flex;align-items:center;">
+              <div style="text-align:center;flex:1;font-size:7.5px;color:var(--sub);">
+                <div style="width:10px;height:10px;border-radius:50%;background:var(--accent);margin:0 auto 2px;"></div>Apply
+              </div>
+              <div style="flex:.4;height:2px;background:var(--accent);margin-bottom:10px;"></div>
+              <div style="text-align:center;flex:1;font-size:7.5px;color:var(--sub);">
+                <div style="width:10px;height:10px;border-radius:50%;background:var(--accent);margin:0 auto 2px;"></div>Docs
+              </div>
+              <div style="flex:.4;height:2px;background:var(--accent);margin-bottom:10px;"></div>
+              <div style="text-align:center;flex:1;font-size:7.5px;color:var(--accent);font-weight:700;">
+                <div style="width:10px;height:10px;border-radius:50%;background:var(--white);border:2px solid var(--accent);margin:0 auto 2px;"></div>Appt
+              </div>
+              <div style="flex:.4;height:2px;background:var(--border);margin-bottom:10px;"></div>
+              <div style="text-align:center;flex:1;font-size:7.5px;color:var(--light);">
+                <div style="width:10px;height:10px;border-radius:50%;background:var(--pill);border:2px solid var(--border);margin:0 auto 2px;"></div>Process
+              </div>
+              <div style="flex:.4;height:2px;background:var(--border);margin-bottom:10px;"></div>
+              <div style="text-align:center;flex:1;font-size:7.5px;color:var(--light);">
+                <div style="width:10px;height:10px;border-radius:50%;background:var(--pill);border:2px solid var(--border);margin:0 auto 2px;"></div>Decision
+              </div>
+            </div>
+          </div>
+          <!-- Upcoming appt -->
+          <div style="font-size:10px;font-weight:700;margin-bottom:5px;">Upcoming Appointment</div>
+          <div class="flat rbet">
+            <div><div style="font-size:10px;font-weight:700;">VFS Global — London</div><div style="font-size:9px;color:var(--sub);">Fri 12 Apr · 10:30 AM</div></div>
+            <div class="tag tg-s">Confirmed</div>
+          </div>
+          <!-- Quick actions -->
+          <div style="font-size:10px;font-weight:700;margin:8px 0 6px;">Quick Actions</div>
+          <div class="qg">
+            <div class="qb"><div class="qico"></div><div class="qlab">Find Visa</div></div>
+            <div class="qb"><div class="qico"></div><div class="qlab">Book Appt</div></div>
+            <div class="qb"><div class="qico"></div><div class="qlab">Upload Doc</div></div>
+          </div>
+          <!-- News slider -->
+          <div style="font-size:10px;font-weight:700;margin:12px 0 8px;">Latest Visa News</div>
+          <div class="news-slider">
+            <div class="news-card">
+              <div style="font-size:10px;font-weight:700;margin-bottom:4px;">UK visa application fee changes</div>
+              <div style="font-size:9px;color:var(--sub);line-height:1.4;">New fee structure applies from 1 May for adult and child applications.</div>
+            </div>
+            <div class="news-card">
+              <div style="font-size:10px;font-weight:700;margin-bottom:4px;">Schengen visa processing time alert</div>
+              <div style="font-size:9px;color:var(--sub);line-height:1.4;">Processing currently taking 12-15 days due to seasonal demand.</div>
+            </div>
+            <div class="news-card">
+              <div style="font-size:10px;font-weight:700;margin-bottom:4px;">US embassy slot update</div>
+              <div style="font-size:9px;color:var(--sub);line-height:1.4;">Extra appointment slots released for Mumbai and Delhi consulates.</div>
+            </div>
+          </div>
+          <!-- Alert -->
+          <div class="alert"><div class="aico"></div><div class="atxt">⚠ Bank statement expires in 8 days for France application.</div></div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi bi-center"><div class="bico"><div class="bdot"></div></div><div class="blab">Eligibility</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Docs</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Home Dashboard</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     05 · VISA EXPLORER
+══════════════════════════════════════════════ -->
+<div class="section" id="explorer">
+  <div class="sec-label">05 · Visa Explorer</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone" style="min-height:620px;">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="stitle">Explore Visas</div>
+          <div class="ssub">🇮🇳 India → Anywhere</div>
+          
+          <!-- Search Input -->
+          <div class="inp rst" style="margin-bottom:8px;cursor:text;">
+            <div style="width:14px;height:14px;border-radius:50%;border:2px solid var(--light);flex-shrink:0;"></div>
+            <input type="text" placeholder="Search destination..." style="border:none;background:transparent;flex:1;font-size:10px;color:var(--text);font-family:inherit;outline:none;padding:0;" />
+          </div>
+
+          <!-- Filter Section -->
+          <div class="filter-group">
+            <div class="filter-label" aria-expanded="true">
+              <span style="font-size:9.5px;font-weight:700;color:var(--text);">🏷️ Category</span>
+              <span class="filter-toggle open" style="font-size:9px;color:var(--sub);">▼</span>
+            </div>
+            <div class="filter-options">
+              <div class="chip on">All</div>
+              <div class="chip">Schengen</div>
+              <div class="chip">UK</div>
+              <div class="chip">USA</div>
+              <div class="chip">Asia</div>
+              <div class="chip">GCC</div>
+              <div class="chip">Americas</div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label" aria-expanded="false">
+              <span style="font-size:9.5px;font-weight:700;color:var(--text);">📊 Status</span>
+              <span class="filter-toggle" style="font-size:9px;color:var(--sub);">▼</span>
+            </div>
+            <div class="filter-options collapsed">
+              <div class="chip on">Any Status</div>
+              <div class="chip">Visa Free</div>
+              <div class="chip">Required</div>
+              <div class="chip">Restricted</div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label" aria-expanded="false">
+              <span style="font-size:9.5px;font-weight:700;color:var(--text);">🔍 Advanced</span>
+              <span class="filter-toggle" style="font-size:9px;color:var(--sub);">▼</span>
+            </div>
+            <div class="filter-options collapsed">
+              <div class="chip">⏱ Fast (&lt;5 days)</div>
+              <div class="chip">✓ High approval (&gt;80%)</div>
+              <div class="chip">📅 Slots available</div>
+            </div>
+          </div>
+
+          <div class="sort-control">
+            <div class="sort-btn active" onclick="this.classList.add('active'); document.querySelectorAll('.sort-btn').forEach(b => {if(b!==this) b.classList.remove('active');})">A–Z</div>
+            <div class="sort-btn" onclick="this.classList.add('active'); document.querySelectorAll('.sort-btn').forEach(b => {if(b!==this) b.classList.remove('active');})">Approval %</div>
+            <div class="sort-btn" onclick="this.classList.add('active'); document.querySelectorAll('.sort-btn').forEach(b => {if(b!==this) b.classList.remove('active');})">Speed</div>
+          </div>
+
+          <div class="div"></div>
+          
+          <!-- Results -->
+          <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-bottom:6px;">🟢 Visa Free (62)</div>
+          <div class="cc" data-status="free"><div class="cflag">🇹🇭</div><div style="flex:1;"><div class="cname">Thailand</div><div class="cmeta">30 days · 0 docs needed</div></div><div style="text-align:right;"><div class="crate">Free</div><div class="tag tg-s" style="margin:0;padding:2px 5px;font-size:8px;">Open</div></div></div>
+          <div class="cc" data-status="free"><div class="cflag">🇲🇻</div><div style="flex:1;"><div class="cname">Maldives</div><div class="cmeta">30 days on arrival</div></div><div style="text-align:right;"><div class="crate">Free</div><div class="tag tg-s" style="margin:0;padding:2px 5px;font-size:8px;">Open</div></div></div>
+          <div class="cc" data-status="free"><div class="cflag">🇸🇬</div><div style="flex:1;"><div class="cname">Singapore</div><div class="cmeta">30 days · Easy entry</div></div><div style="text-align:right;"><div class="crate">Free</div><div class="tag tg-s" style="margin:0;padding:2px 5px;font-size:8px;">Open</div></div></div>
+
+          <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin:8px 0 6px;">🟡 Visa Required (124)</div>
+          <div class="cc" data-status="required"><div class="cflag">🇫🇷</div><div style="flex:1;"><div class="cname">France</div><div class="cmeta">~15 days · 82% approval</div></div><div style="text-align:right;"><div class="crate">82%</div><div class="crlab">approval</div></div></div>
+          <div class="cc" data-status="required"><div class="cflag">🇺🇸</div><div style="flex:1;"><div class="cname">United States</div><div class="cmeta">~60 days · 62% approval</div></div><div style="text-align:right;"><div class="crate">62%</div><div class="crlab">approval</div></div></div>
+          <div class="cc" data-status="required"><div class="cflag">🇩🇪</div><div style="flex:1;"><div class="cname">Germany</div><div class="cmeta">~10 days · 79% approval</div></div><div style="text-align:right;"><div class="crate">79%</div><div class="crlab">approval</div></div></div>
+
+          <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin:8px 0 6px;">🔴 Restricted (4)</div>
+          <div class="cc" style="opacity:.6;" data-status="restricted"><div class="cflag">🇰🇵</div><div style="flex:1;"><div class="cname">North Korea</div><div class="cmeta">Entry not permitted</div></div><div><div class="tag tg-er" style="margin:0;">Restricted</div></div></div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Explore</div></div>
+          <div class="bi bi-center"><div class="bico"><div class="bdot"></div></div><div class="blab">Eligibility</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Docs</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Visa Explorer</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     06 · COUNTRY DETAILS
+══════════════════════════════════════════════ -->
+<div class="section" id="details">
+  <div class="sec-label">06 · Country Details</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone" style="min-height:640px;">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="rst" style="margin:5px 0 10px;gap:10px;">
+            <div style="font-size:30px;">🇫🇷</div>
+            <div><div style="font-size:15px;font-weight:800;">France</div><div style="font-size:9.5px;color:var(--sub);">Schengen Visa · Tourist / Business</div></div>
+          </div>
+          <!-- Eligibility score -->
+          <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+            <div class="score-c"><div class="score-i"><div class="snum">78</div><div class="spct">score</div></div></div>
+            <div style="flex:1;">
+              <div style="font-size:10px;font-weight:700;margin-bottom:3px;">Your Eligibility</div>
+              <div class="ebar"><div class="efill" style="width:78%;"></div></div>
+              <div style="font-size:9px;color:var(--sub);">Strong · Add travel insurance to boost</div>
+            </div>
+          </div>
+          <!-- Risk warning -->
+          <div class="alert"><div class="aico"></div><div class="atxt">⚠ Bank balance slightly below recommended €3,000/person. Upload additional proof of funds.</div></div>
+          <!-- Tabs -->
+          <div class="tabs">
+            <div class="tab on">Overview</div><div class="tab">Documents</div><div class="tab">Appts</div><div class="tab">Reviews</div>
+          </div>
+          <!-- Stats grid -->
+          <div class="flat" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;">
+            <div><div style="font-size:8px;color:var(--sub);">VISA FEE</div><div style="font-size:13px;font-weight:800;">€80</div></div>
+            <div><div style="font-size:8px;color:var(--sub);">PROCESSING</div><div style="font-size:13px;font-weight:800;">15 days</div></div>
+            <div><div style="font-size:8px;color:var(--sub);">VALIDITY</div><div style="font-size:13px;font-weight:800;">90/180 days</div></div>
+            <div><div style="font-size:8px;color:var(--sub);">APPROVAL RATE</div><div style="font-size:13px;font-weight:800;">82%</div></div>
+          </div>
+          <!-- Checklist -->
+          <div style="font-size:10px;font-weight:700;margin-bottom:5px;">Your Document Checklist</div>
+          <div class="lrow" style="cursor:pointer;" onclick="this.querySelector('input').checked = !this.querySelector('input').checked; event.stopPropagation();">
+            <div class="rst"><input type="checkbox" checked style="width:14px;height:14px;cursor:pointer;border-radius:3px;" /><span style="font-size:10px;margin-left:6px;">Valid Passport (6+ months)</span></div>
+            <div class="tag tg-s">✓</div>
+          </div>
+          <div class="lrow" style="cursor:pointer;" onclick="this.querySelector('input').checked = !this.querySelector('input').checked; event.stopPropagation();">
+            <div class="rst"><input type="checkbox" checked style="width:14px;height:14px;cursor:pointer;border-radius:3px;" /><span style="font-size:10px;margin-left:6px;">Bank Statements (3 months)</span></div>
+            <div class="tag tg-w">!</div>
+          </div>
+          <div class="lrow" style="cursor:pointer;" onclick="this.querySelector('input').checked = !this.querySelector('input').checked; event.stopPropagation();">
+            <div class="rst"><input type="checkbox" style="width:14px;height:14px;cursor:pointer;border-radius:3px;" /><span style="font-size:10px;margin-left:6px;">Travel Insurance</span></div>
+            <div class="tag">Missing</div>
+          </div>
+          <div class="lrow" style="cursor:pointer;" onclick="this.querySelector('input').checked = !this.querySelector('input').checked; event.stopPropagation();">
+            <div class="rst"><input type="checkbox" checked style="width:14px;height:14px;cursor:pointer;border-radius:3px;" /><span style="font-size:10px;margin-left:6px;">Flight itinerary</span></div>
+            <div class="tag tg-s">✓</div>
+          </div>
+          <!-- Sticky CTAs -->
+          <div style="margin-top:10px;">
+            <button class="bp" onclick="submitForm(this)" style="cursor:pointer;border:none;font-family:inherit;">Check Full Eligibility</button>
+            <div style="display:flex;gap:6px;">
+              <button class="bs" style="flex:1;cursor:pointer;border:none;font-family:inherit;margin:0;padding:9px;">Find Appointment</button>
+              <button class="bo" style="flex:1;cursor:pointer;border:none;font-family:inherit;margin:0;padding:9px;">Get Assistance</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="plabel">Country Details</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     07 · APPOINTMENTS
+══════════════════════════════════════════════ -->
+<div class="section" id="appts">
+  <div class="sec-label">07 · Appointments</div>
+  <div class="row">
+
+    <!-- SEARCH -->
+    <div class="phone-wrap">
+      <div class="phone" style="min-height:620px;">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="stitle">Book Appointment</div>
+          <div class="inplb">Destination</div>
+          <div class="inp rbet" style="cursor:pointer;" tabindex="0">
+            <span>France</span><span style="font-size:9px;color:var(--light);">▼</span>
+          </div>
+          <div class="inplb">Visa Type</div>
+          <div class="inp" style="cursor:pointer;" tabindex="0">Schengen Tourist</div>
+          <div class="inplb">Your Location</div>
+          <div class="inp" style="cursor:pointer;" tabindex="0">London, UK</div>
+          <button class="bp" onclick="submitForm(this)" style="cursor:pointer;border:none;font-family:inherit;">Search Centres</button>
+          <div class="div"></div>
+          <div style="font-size:10px;font-weight:700;margin-bottom:6px;">Available Centres (2)</div>
+          <div class="card" style="margin-bottom:8px;">
+            <div class="rbet" style="margin-bottom:6px;">
+              <div class="rst"><div class="flag">🇫🇷</div><div><div style="font-size:10.5px;font-weight:700;">VFS Global — London</div><div style="font-size:9px;color:var(--sub);">0.8 mi · 5 Lloyds Ave, EC3N</div></div></div>
+              <div class="tag tg-s">Open</div>
+            </div>
+            <div class="flat rbet" style="padding:8px 10px;">
+              <div><div style="font-size:9px;color:var(--sub);">Next slot</div><div style="font-size:10.5px;font-weight:700;">Tomorrow 10:00 AM</div></div>
+              <button class="bp" style="margin:0;padding:6px 12px;font-size:9.5px;border-radius:8px;display:inline-block;border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Book</button>
+            </div>
+          </div>
+          <div class="card" style="opacity:.65;">
+            <div class="rbet">
+              <div class="rst"><div class="flag">🇫🇷</div><div><div style="font-size:10.5px;font-weight:700;">TLSContact — Manchester</div><div style="font-size:9px;color:var(--sub);">170 mi · Chapel Walks</div></div></div>
+              <div class="tag">Busy</div>
+            </div>
+            <div style="font-size:9px;color:var(--sub);margin-top:5px;">Next slot: 28 Apr</div>
+          </div>
+          <!-- Empty state -->
+          <div class="flat" style="text-align:center;padding:14px;">
+            <div style="font-size:18px;margin-bottom:4px;">📅</div>
+            <div style="font-size:10px;font-weight:700;margin-bottom:2px;">No slots in Birmingham</div>
+            <div style="font-size:9px;color:var(--sub);margin-bottom:8px;">Set an alert &amp; we'll notify you</div>
+            <button class="bp" style="margin:0;padding:7px;font-size:9.5px;border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Set Slot Alert</button>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi bi-center"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Eligibility</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Docs</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Appointment Search</div>
+    </div>
+
+    <!-- MY APPOINTMENTS -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="stitle">My Appointments</div>
+          <div class="tabs"><div class="tab on">Upcoming</div><div class="tab">Past</div><div class="tab">Alerts (2)</div></div>
+          <div class="card">
+            <div class="rbet" style="margin-bottom:8px;">
+              <div class="rst"><div class="flag">🇫🇷</div><div><div style="font-size:10.5px;font-weight:700;">France — Schengen</div><div style="font-size:9px;color:var(--sub);">VFS Global · London</div></div></div>
+              <div class="tag tg-s">Confirmed</div>
+            </div>
+            <div style="background:var(--pill);border-radius:8px;padding:8px;margin-bottom:8px;">
+              <div style="font-size:10px;font-weight:700;">Friday, 12 April 2025</div>
+              <div style="font-size:9px;color:var(--sub);">10:30 AM · Ref: VFS-2847261</div>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <button class="bs" style="flex:1;margin:0;padding:6px;font-size:9px;border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Reschedule</button>
+              <button class="bo" style="flex:1;margin:0;padding:6px;font-size:9px;border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Cancel</button>
+            </div>
+          </div>
+          <div class="card" style="opacity:.7;">
+            <div class="rbet" style="margin-bottom:4px;">
+              <div class="rst"><div class="flag">🇩🇪</div><div><div style="font-size:10.5px;font-weight:700;">Germany — Schengen</div><div style="font-size:9px;color:var(--sub);">VFS Global · London</div></div></div>
+              <div class="tag tg-w">Pending</div>
+            </div>
+            <div style="font-size:9px;color:var(--sub);">Awaiting slot confirmation · Alert set</div>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi bi-center"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Eligibility</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Docs</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">My Appointments</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     08 · DOCUMENTS + PAYMENT
+══════════════════════════════════════════════ -->
+<div class="section" id="docs">
+  <div class="sec-label">08 · Documents + Payment</div>
+  <div class="row">
+
+    <!-- DOCS -->
+    <div class="phone-wrap">
+      <div class="phone" style="min-height:620px;">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="stitle">Documents</div>
+          <div class="tabs"><div class="tab on">Travel</div><div class="tab">Supporting</div><div class="tab">Personal</div></div>
+          <div class="doc-c">
+            <div class="dico">PDF</div>
+            <div style="flex:1;"><div class="dname">Passport — Arjun Mehta</div><div class="dmeta">Exp: 12 Sep 2030 · 143 KB</div></div>
+            <div class="tag tg-s">Valid</div>
+          </div>
+          <div class="doc-c">
+            <div class="dico">IMG</div>
+            <div style="flex:1;"><div class="dname">Travel Insurance</div><div class="dmeta">Exp: 18 Apr 2025 · 89 KB</div></div>
+            <div class="tag tg-w">Expiring</div>
+          </div>
+          <div class="doc-c">
+            <div class="dico">PDF</div>
+            <div style="flex:1;"><div class="dname">Bank Statement — HSBC</div><div class="dmeta">Mar 2025 · Exp in 8 days</div></div>
+            <div class="tag tg-w">!</div>
+          </div>
+          <div class="doc-c" style="border:1.5px dashed var(--border);background:transparent;">
+            <div class="dico" style="background:transparent;border:1.5px dashed var(--border);">+</div>
+            <div><div class="dname" style="color:var(--sub);">Upload document</div><div class="dmeta">PDF, JPG, PNG — up to 10 MB</div></div>
+          </div>
+          <div class="alert"><div class="aico"></div><div class="atxt">Bank statement expires soon. Your France application may be impacted.</div></div>
+          <div style="font-size:10px;font-weight:700;margin:8px 0 5px;">Order Documents</div>
+          <div class="doc-c">
+            <div class="dico">📋</div>
+            <div style="flex:1;"><div class="dname">Police Clearance Cert.</div><div class="dmeta">Delivery: 5–7 working days</div></div>
+            <button class="bp" style="margin:0;padding:5px 10px;font-size:9px;border-radius:7px;white-space:nowrap;border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Order</button>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi bi-center"><div class="bico"><div class="bdot"></div></div><div class="blab">Eligibility</div></div>
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Docs</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Documents</div>
+    </div>
+
+    <!-- PAYMENT -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="stitle">Checkout</div>
+          <div class="card">
+            <div style="font-size:9.5px;font-weight:700;margin-bottom:8px;">Order Summary</div>
+            <div class="pr"><span>Schengen Visa Fee</span><span>€80.00</span></div>
+            <div class="pr"><span>VFS Service Charge</span><span>€27.50</span></div>
+            <div class="pr"><span>Document Assistance</span><span>£15.00</span></div>
+            <div class="pr"><span style="color:green;">Coupon VISA10</span><span style="color:green;">−£10.00</span></div>
+            <div class="pr tot"><span>Total Due</span><span>£112.50</span></div>
+          </div>
+          <div class="inplb">Coupon Code</div>
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <input type="text" class="inp" style="flex:1;margin:0;" value="VISA10" placeholder="Enter coupon code"/>
+            <button class="bp" style="margin:0;padding:9px 12px;font-size:10px;white-space:nowrap;border-radius:8px;border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Apply</button>
+          </div>
+          <div style="font-size:10px;font-weight:700;margin-bottom:4px;">Payment Method</div>
+          <div class="lrow">
+            <div class="rst">
+              <div style="width:26px;height:17px;background:var(--pill);border-radius:3px;font-size:7px;display:flex;align-items:center;justify-content:center;">VISA</div>
+              <span style="font-size:10px;">•••• 4821</span>
+            </div>
+            <div style="width:14px;height:14px;border-radius:50%;border:3px solid var(--accent);"></div>
+          </div>
+          <div class="lrow">
+            <div class="rst">
+              <div style="width:26px;height:17px;background:#E8F3FF;border-radius:3px;font-size:7px;display:flex;align-items:center;justify-content:center;color:#1A56DB;">PP</div>
+              <span style="font-size:10px;">PayPal</span>
+            </div>
+            <div style="width:14px;height:14px;border-radius:50%;border:2px solid var(--border);"></div>
+          </div>
+          <div class="lrow">
+            <div class="rst">
+              <div style="width:26px;height:17px;background:#000;border-radius:3px;font-size:8px;display:flex;align-items:center;justify-content:center;color:white;">⬛</div>
+              <span style="font-size:10px;">Apple Pay</span>
+            </div>
+            <div style="width:14px;height:14px;border-radius:50%;border:2px solid var(--border);"></div>
+          </div>
+          <div class="note" style="margin:6px 0 10px;">Powered by Stripe · 256-bit SSL encrypted</div>
+          <button class="bp" style="border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Pay £112.50</button>
+        </div>
+      </div>
+      <div class="plabel">Payment</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     09 · AI CHAT
+══════════════════════════════════════════════ -->
+<div class="section" id="chat">
+  <div class="sec-label">09 · AI Chat</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone" style="min-height:620px;">
+        <div class="notch"></div>
+        <div class="pc" style="display:flex;flex-direction:column;height:560px;">
+          <div class="rbet" style="margin:5px 0 8px;">
+            <div class="stitle" style="margin:0;">AI Visa Assistant</div>
+            <div class="tag tg-s">Online</div>
+          </div>
+          <div class="chips" style="margin-bottom:8px;">
+            <div class="chip">Can I get Schengen?</div>
+            <div class="chip">USA visa odds</div>
+            <div class="chip">Required docs?</div>
+          </div>
+          <div style="flex:1;overflow-y:auto;">
+            <div style="font-size:8px;color:var(--light);text-align:center;margin:4px 0 8px;">Today 10:32 AM</div>
+            <div class="chat-ai">👋 Hi Arjun! I'm your AI visa assistant. Based on your profile (🇮🇳 Indian passport, 🇬🇧 UK resident), how can I help you today?</div>
+            <div class="chat-u">Can I get a Schengen visa for France?</div>
+            <div class="chat-ai">
+              <strong>Yes, you're eligible! 🇫🇷</strong><br><br>
+              Your score: <strong>78%</strong> (Good)<br><br>
+              ✓ Indian passport — eligible<br>
+              ✓ UK residency — simplifies process<br>
+              ⚠ Bank balance slightly low<br>
+              ✗ Travel insurance missing<br><br>
+              Want the full document checklist?
+            </div>
+            <div class="chat-u">Yes please!</div>
+            <div class="chat-ai">Here's your personalised checklist for France Schengen Tourist Visa…</div>
+            <!-- Guest limit notice -->
+            <div style="background:#FFF3CD;border:1px solid #F4D87A;border-radius:10px;padding:10px;text-align:center;margin-top:8px;">
+              <div style="font-size:10px;font-weight:700;color:#856404;margin-bottom:3px;">4 of 5 free queries used</div>
+              <div style="font-size:9px;color:#856404;margin-bottom:7px;">Unlock unlimited access with a free account</div>
+              <button class="bp" style="margin:0;padding:6px;font-size:9px;border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Create Free Account</button>
+            </div>
+          </div>
+          <div>
+            <div class="bg" style="padding:4px;font-size:9px;">💬 Talk to a human agent</div>
+            <div class="chat-bar">
+              <div class="chat-ph">Ask anything about visas...</div>
+              <div class="chat-s"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="plabel">AI Chat</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     10 · ADVANCED FEATURES
+══════════════════════════════════════════════ -->
+<div class="section" id="advanced">
+  <div class="sec-label">10 · Advanced Features</div>
+  <div class="row">
+
+    <!-- COMPARE -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="stitle">Compare Visas</div>
+          <div style="display:flex;gap:5px;margin-bottom:10px;">
+            <div class="inp" style="flex:1;margin:0;display:flex;gap:6px;align-items:center;"><span style="font-size:15px;">🇫🇷</span><span style="font-size:10px;font-weight:700;">France</span></div>
+            <div style="font-size:12px;font-weight:700;align-self:center;color:var(--sub);">vs</div>
+            <div class="inp" style="flex:1;margin:0;display:flex;gap:6px;align-items:center;"><span style="font-size:15px;">🇩🇪</span><span style="font-size:10px;font-weight:700;">Germany</span></div>
+          </div>
+          <div class="card">
+            <!-- Header -->
+            <div style="display:flex;padding-bottom:6px;border-bottom:1px solid var(--border);">
+              <div style="width:70px;flex-shrink:0;"></div>
+              <div class="cp-col"><div style="font-size:13px;margin-bottom:2px;">🇫🇷</div></div>
+              <div class="cp-col"><div style="font-size:13px;margin-bottom:2px;">🇩🇪</div></div>
+            </div>
+            <div class="cp-row"><div class="cp-met">Approval %</div><div class="cp-col"><div class="cp-val">82%</div></div><div class="cp-col"><div class="cp-val">79%</div></div></div>
+            <div class="cp-row"><div class="cp-met">Visa Fee</div><div class="cp-col"><div class="cp-val">€80</div></div><div class="cp-col"><div class="cp-val">€80</div></div></div>
+            <div class="cp-row"><div class="cp-met">Processing</div><div class="cp-col"><div class="cp-val">15 days</div></div><div class="cp-col"><div class="cp-val" style="color:green;">10 days</div></div></div>
+            <div class="cp-row"><div class="cp-met">Slot Wait</div><div class="cp-col"><div class="cp-val" style="color:green;">1 day</div></div><div class="cp-col"><div style="background:#FFF3CD;color:#856404;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;">3 weeks</div></div></div>
+            <div class="cp-row" style="border:none;"><div class="cp-met">My Score</div><div class="cp-col"><div class="cp-val" style="color:var(--accent);">78%</div></div><div class="cp-col"><div class="cp-val" style="color:var(--accent);">74%</div></div></div>
+          </div>
+          <div class="note" style="margin-bottom:8px;">France recommended based on your profile</div>
+          <button class="bp" style="border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Apply for France →</button>
+          <button class="bs" style="border:none;font-family:inherit;cursor:pointer;" onclick="submitForm(this)">Save Comparison</button>
+        </div>
+      </div>
+      <div class="plabel">Compare Countries</div>
+    </div>
+
+    <!-- TIMELINE TRACKER -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="stitle">Application Timeline</div>
+          <div class="flat rbet" style="margin-bottom:12px;">
+            <div><div style="font-size:11px;font-weight:700;">France Schengen</div><div style="font-size:9px;color:var(--sub);">Ref #VFS-2847261</div></div>
+            <div class="tag tg-w">In Progress</div>
+          </div>
+          <!-- Timeline steps -->
+          <div class="tl">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+              <div class="tdot"><div style="width:7px;height:7px;border-radius:50%;background:var(--surface);"></div></div>
+              <div class="tline"></div>
+            </div>
+            <div style="padding-top:1px;"><div style="font-size:10px;font-weight:700;">Application Submitted</div><div style="font-size:9px;color:var(--sub);">3 Apr 2025 · Online</div></div>
+          </div>
+          <div class="tl">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+              <div class="tdot"><div style="width:7px;height:7px;border-radius:50%;background:var(--surface);"></div></div>
+              <div class="tline"></div>
+            </div>
+            <div style="padding-top:1px;"><div style="font-size:10px;font-weight:700;">Documents Uploaded</div><div style="font-size:9px;color:var(--sub);">5 Apr · 8 of 10 complete</div></div>
+          </div>
+          <div class="tl">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+              <div class="tdot-a"></div>
+              <div class="tline-e"></div>
+            </div>
+            <div style="padding-top:1px;"><div style="font-size:10px;font-weight:700;color:var(--accent);">Appointment — 12 Apr</div><div style="font-size:9px;color:var(--sub);">VFS London · 10:30 AM · Today!</div></div>
+          </div>
+          <div class="tl" style="opacity:.4;">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+              <div class="tdot-e"></div>
+              <div class="tline-e"></div>
+            </div>
+            <div style="padding-top:1px;"><div style="font-size:10px;font-weight:700;">Processing</div><div style="font-size:9px;color:var(--sub);">Est. 15 business days</div></div>
+          </div>
+          <div class="tl" style="opacity:.4;">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+              <div class="tdot-e"></div>
+            </div>
+            <div style="padding-top:1px;"><div style="font-size:10px;font-weight:700;">Decision</div><div style="font-size:9px;color:var(--sub);">Est. 2 May 2025</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="plabel">Timeline Tracker</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     11 · PROFILE
+══════════════════════════════════════════════ -->
+<div class="section" id="profile">
+  <div class="sec-label">11 · Profile</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone" style="min-height:620px;">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="rst" style="margin:5px 0 14px;gap:12px;">
+            <div class="avlg"></div>
+            <div>
+              <div style="font-size:13px;font-weight:800;">Arjun Mehta</div>
+              <div style="font-size:9.5px;color:var(--sub);">🇮🇳 Indian · 🇬🇧 UK Resident</div>
+              <div style="margin-top:4px;"><div class="tag tg-dk">Pro</div></div>
+            </div>
+          </div>
+          <!-- Eligibility summary -->
+          <div class="flat rst" style="gap:10px;margin-bottom:10px;">
+            <div style="width:40px;height:40px;background:conic-gradient(var(--accent) 0% 72%,var(--pill) 72% 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <div style="width:30px;height:30px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                <div style="font-size:10px;font-weight:800;">72</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:10px;font-weight:700;">Eligibility Score</div>
+              <div style="font-size:9px;color:var(--sub);">Add bank statements to improve →</div>
+            </div>
+          </div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:4px;">Account</div>
+          <div class="card">
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Personal Details</span></div><div class="chv"></div></div>
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Citizenship</span></div><div class="rst" style="gap:6px;"><div class="tag" style="margin:0;">2</div><div class="chv"></div></div></div>
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Travellers</span></div><div class="rst" style="gap:6px;"><div class="tag" style="margin:0;">2</div><div class="chv"></div></div></div>
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Passport Vault</span></div><div class="chv"></div></div>
+          </div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin:8px 0 4px;">Preferences</div>
+          <div class="card">
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Notifications</span></div><div class="tog-on"></div></div>
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Slot Alerts</span></div><div class="chv"></div></div>
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Security &amp; 2FA</span></div><div class="chv"></div></div>
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Offline Mode</span></div><div class="tog-off"></div></div>
+          </div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin:8px 0 4px;">Support</div>
+          <div class="card">
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Privacy Policy</span></div><div class="chv"></div></div>
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Refund Policy</span></div><div class="chv"></div></div>
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Help &amp; Support</span></div><div class="chv"></div></div>
+          </div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin:8px 0 4px;">Community</div>
+          <div class="card">
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Forum &amp; Q&A</span></div><div class="chv"></div></div>
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Reviews</span></div><div class="rst" style="gap:6px;"><div class="tag" style="margin:0;">4.8</div><div class="chv"></div></div></div>
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Visa News</span></div><div class="chv"></div></div>
+          </div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin:8px 0 4px;">Saved</div>
+          <div class="card">
+            <div class="pi"><div class="rst"><div class="pico"></div><span style="font-size:10.5px;">Saved Trips</span></div><div class="rst" style="gap:6px;"><div class="tag" style="margin:0;">3</div><div class="chv"></div></div></div>
+          </div>
+          <div class="bg" style="color:#E53E3E;margin-top:4px;cursor:pointer;">Sign Out</div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">News</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Community</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Reviews</div></div>
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Profile</div>
+    </div>
+  </div>
+</div>
+
+<!-- 12 · Visa News -->
+<div class="section" id="news">
+  <div class="sec-label">12 · Visa News</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="rst" style="margin-bottom:16px;">
+            <div style="font-size:16px;font-weight:800;">News</div>
+            <div class="tag tg-dk">Live</div>
+          </div>
+
+          <!-- News filters -->
+          <div class="filter-group">
+            <div class="filter-label" aria-expanded="true">
+              <span>Categories</span>
+              <div class="filter-toggle open">▼</div>
+            </div>
+            <div class="filter-options">
+              <div class="chip on">All</div>
+              <div class="chip">Policy Changes</div>
+              <div class="chip">Travel Alerts</div>
+              <div class="chip">Visa Updates</div>
+              <div class="chip">Tips</div>
+            </div>
+          </div>
+
+          <!-- News articles -->
+          <div class="card" style="margin-bottom:12px;">
+            <div class="rst" style="gap:10px;margin-bottom:8px;">
+              <div style="width:40px;height:40px;background:#FFE0E0;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;">🚨</div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">UK Visa Policy Update</div>
+                <div style="font-size:9px;color:var(--sub);line-height:1.4;">New requirements for Indian nationals applying for work visas. Processing times may increase by 2-3 weeks.</div>
+                <div style="font-size:8px;color:var(--light);margin-top:4px;">2 hours ago</div>
+              </div>
+            </div>
+            <div class="tag tg-w" style="align-self:flex-start;">Breaking</div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <div class="rst" style="gap:10px;margin-bottom:8px;">
+              <div style="width:40px;height:40px;background:#D4EDDA;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;">✈️</div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">US ESTA Extension</div>
+                <div style="font-size:9px;color:var(--sub);line-height:1.4;">Electronic System for Travel Authorization validity extended to 3 years for approved travelers.</div>
+                <div style="font-size:8px;color:var(--light);margin-top:4px;">5 hours ago</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <div class="rst" style="gap:10px;margin-bottom:8px;">
+              <div style="width:40px;height:40px;background:#FFF3CD;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;">💡</div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Schengen Visa Tips</div>
+                <div style="font-size:9px;color:var(--sub);line-height:1.4;">How to prepare for your Schengen visa interview. Common questions and best practices.</div>
+                <div style="font-size:8px;color:var(--light);margin-top:4px;">1 day ago</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="rst" style="gap:10px;margin-bottom:8px;">
+              <div style="width:40px;height:40px;background:#E4E2DA;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;">📰</div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Canada Express Entry</div>
+                <div style="font-size:9px;color:var(--sub);line-height:1.4;">New points system changes effective next month. Higher scores for STEM professionals.</div>
+                <div style="font-size:8px;color:var(--light);margin-top:4px;">2 days ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">News</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Community</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Visa News</div>
+    </div>
+  </div>
+</div>
+
+<!-- 13 · Community Forum -->
+<div class="section" id="community">
+  <div class="sec-label">13 · Community Forum</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="rst" style="margin-bottom:16px;">
+            <div style="font-size:16px;font-weight:800;">Community</div>
+            <div class="tag tg-s">247 posts</div>
+          </div>
+
+          <!-- Forum categories -->
+          <div class="tabs" style="margin-bottom:12px;">
+            <div class="tab on">All Topics</div>
+            <div class="tab">Q&A</div>
+            <div class="tab">Experiences</div>
+            <div class="tab">Tips</div>
+          </div>
+
+          <!-- Forum posts -->
+          <div class="card" style="margin-bottom:8px;">
+            <div class="rst" style="gap:10px;margin-bottom:8px;">
+              <div class="av"></div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">US B1/B2 Visa Interview Questions</div>
+                <div style="font-size:9px;color:var(--sub);line-height:1.4;">Has anyone been to a US visa interview recently? What questions did they ask about your travel purpose?</div>
+                <div style="font-size:8px;color:var(--light);margin-top:4px;">Arjun M. · 3 hours ago · 12 replies</div>
+              </div>
+            </div>
+            <div class="rst" style="gap:6px;">
+              <div class="tag">Q&A</div>
+              <div class="tag tg-dk">Hot</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:8px;">
+            <div class="rst" style="gap:10px;margin-bottom:8px;">
+              <div class="av"></div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Schengen Visa Success Story</div>
+                <div style="font-size:9px;color:var(--sub);line-height:1.4;">Finally got my Schengen visa approved! Here's what worked for me - strong financial docs and clear itinerary.</div>
+                <div style="font-size:8px;color:var(--light);margin-top:4px;">Priya S. · 1 day ago · 8 replies</div>
+              </div>
+            </div>
+            <div class="rst" style="gap:6px;">
+              <div class="tag">Success</div>
+              <div class="tag tg-s">Approved</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:8px;">
+            <div class="rst" style="gap:10px;margin-bottom:8px;">
+              <div class="av"></div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">UK Student Visa Requirements</div>
+                <div style="font-size:9px;color:var(--sub);line-height:1.4;">Planning to study in UK. What are the exact requirements for CAS letter and financial proof?</div>
+                <div style="font-size:8px;color:var(--light);margin-top:4px;">Rahul K. · 2 days ago · 15 replies</div>
+              </div>
+            </div>
+            <div class="rst" style="gap:6px;">
+              <div class="tag">Student</div>
+              <div class="tag">UK</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="rst" style="gap:10px;margin-bottom:8px;">
+              <div class="av"></div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Canada TRV Extension</div>
+                <div style="font-size:9px;color:var(--sub);line-height:1.4;">My TRV expires in 2 months. Can I extend it while in Canada or do I need to apply from outside?</div>
+                <div style="font-size:8px;color:var(--light);margin-top:4px;">Meera P. · 3 days ago · 6 replies</div>
+              </div>
+            </div>
+            <div class="rst" style="gap:6px;">
+              <div class="tag">Extension</div>
+              <div class="tag">Canada</div>
+            </div>
+          </div>
+
+          <!-- New post button -->
+          <div class="bp" style="margin-top:12px;">+ New Discussion</div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">News</div></div>
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Community</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Community Forum</div>
+    </div>
+  </div>
+</div>
+
+<!-- 14 · Reviews & Testimonials -->
+<div class="section" id="reviews">
+  <div class="sec-label">14 · Reviews & Testimonials</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="rst" style="margin-bottom:16px;">
+            <div style="font-size:16px;font-weight:800;">Reviews</div>
+            <div class="rst" style="gap:6px;">
+              <div class="tag tg-s">4.8 ★</div>
+              <div style="font-size:9px;color:var(--sub);">1,247 reviews</div>
+            </div>
+          </div>
+
+          <!-- Review filters -->
+          <div class="filter-group">
+            <div class="filter-label" aria-expanded="true">
+              <span>Filter by</span>
+              <div class="filter-toggle open">▼</div>
+            </div>
+            <div class="filter-options">
+              <div class="chip on">All</div>
+              <div class="chip">5 Stars</div>
+              <div class="chip">Recent</div>
+              <div class="chip">Verified</div>
+            </div>
+          </div>
+
+          <!-- Featured review -->
+          <div class="card" style="border-color:#22c55e;margin-bottom:12px;">
+            <div class="rst" style="gap:10px;margin-bottom:8px;">
+              <div class="av"></div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Sarah Johnson</div>
+                <div style="font-size:9px;color:var(--sub);margin-bottom:4px;">🇺🇸 US Citizen · 3 months ago</div>
+                <div style="font-size:9px;color:var(--sub);line-height:1.4;">"VisaPath helped me get my Indian tourist visa in just 5 days! The document checklist was perfect and the status tracking kept me updated throughout."</div>
+              </div>
+            </div>
+            <div class="rst" style="gap:6px;">
+              <div style="font-size:10px;">⭐⭐⭐⭐⭐</div>
+              <div class="tag tg-s">Verified</div>
+            </div>
+          </div>
+
+          <!-- Regular reviews -->
+          <div class="card" style="margin-bottom:8px;">
+            <div class="rst" style="gap:10px;margin-bottom:8px;">
+              <div class="av"></div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Rajesh Kumar</div>
+                <div style="font-size:9px;color:var(--sub);margin-bottom:4px;">🇮🇳 Indian · 1 week ago</div>
+                <div style="font-size:9px;color:var(--sub);line-height:1.4;">"Excellent service for UK business visa. The AI chat answered all my questions instantly. Highly recommend!"</div>
+              </div>
+            </div>
+            <div class="rst" style="gap:6px;">
+              <div style="font-size:10px;">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:8px;">
+            <div class="rst" style="gap:10px;margin-bottom:8px;">
+              <div class="av"></div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Maria Garcia</div>
+                <div style="font-size:9px;color:var(--sub);margin-bottom:4px;">🇪🇸 Spanish · 2 weeks ago</div>
+                <div style="font-size:9px;color:var(--sub);line-height:1.4;">"Got my Schengen visa approved on first attempt. The eligibility checker saved me time and money."</div>
+              </div>
+            </div>
+            <div class="rst" style="gap:6px;">
+              <div style="font-size:10px;">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="rst" style="gap:10px;margin-bottom:8px;">
+              <div class="av"></div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Ahmed Hassan</div>
+                <div style="font-size:9px;color:var(--sub);margin-bottom:4px;">🇦🇪 UAE Resident · 3 weeks ago</div>
+                <div style="font-size:9px;color:var(--sub);line-height:1.4;">"The appointment booking system is seamless. Got a slot within 2 days when others were waiting months."</div>
+              </div>
+            </div>
+            <div class="rst" style="gap:6px;">
+              <div style="font-size:10px;">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+
+          <!-- Write review button -->
+          <div class="bs" style="margin-top:12px;">Write a Review</div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">News</div></div>
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Reviews</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Reviews & Testimonials</div>
+    </div>
+  </div>
+</div>
+
+<!-- 15 · Privacy Policy -->
+<div class="section" id="privacy">
+  <div class="sec-label">15 · Privacy Policy</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="rst" style="margin-bottom:16px;">
+            <div style="font-size:16px;font-weight:800;">Privacy Policy</div>
+            <div style="font-size:9px;color:var(--sub);">Last updated: December 2024</div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Information We Collect</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.5;">
+              We collect personal information you provide directly to us, such as your name, email address, passport details, and travel information. We also collect usage data and device information to improve our services.
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">How We Use Your Information</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.5;">
+              Your information is used to provide visa assistance services, process applications, send notifications, and improve our platform. We never sell your personal data to third parties.
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Data Security</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.5;">
+              We implement industry-standard security measures to protect your data. All sensitive information is encrypted and stored securely. We regularly audit our systems for vulnerabilities.
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Your Rights</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.5;">
+              You have the right to access, update, or delete your personal information. You can also request data portability or opt-out of certain data processing activities.
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Contact Us</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.5;">
+              If you have questions about this Privacy Policy, please contact us at privacy@visapath.com or through the app's support chat.
+            </div>
+          </div>
+
+          <div class="bs" style="margin-top:16px;">Accept & Continue</div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">News</div></div>
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Privacy</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Privacy Policy</div>
+    </div>
+  </div>
+</div>
+
+<!-- 16 · Refund Policy -->
+<div class="section" id="refund">
+  <div class="sec-label">16 · Refund Policy</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="rst" style="margin-bottom:16px;">
+            <div style="font-size:16px;font-weight:800;">Refund Policy</div>
+            <div style="font-size:9px;color:var(--sub);">Effective from January 2025</div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Free Services</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.5;">
+              All basic features including visa requirement checks, document guidance, and general information are provided free of charge. No refunds applicable.
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Premium Services</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.5;">
+              Premium features like priority appointment booking, document review, and expedited processing are eligible for refund within 7 days if not used.
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Appointment Bookings</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.5;">
+              Full refund available if appointment is cancelled 48+ hours in advance. 50% refund for cancellations within 24-48 hours. No refund for same-day cancellations.
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Visa Application Services</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.5;">
+              Refund available only if visa is denied due to our error. Processing fees are non-refundable. Government visa fees are handled separately.
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">How to Request Refund</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.5;">
+              Contact our support team within 30 days of purchase. Provide order details and reason for refund. Refunds are processed within 5-7 business days.
+            </div>
+          </div>
+
+          <div class="bs" style="margin-top:16px;">Contact Support</div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">News</div></div>
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Refund</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Refund Policy</div>
+    </div>
+  </div>
+</div>
+
+<!-- 17 · Visa Requirements -->
+<div class="section" id="requirements">
+  <div class="sec-label">17 · Visa Requirements</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="rst" style="margin-bottom:16px;">
+            <div style="font-size:16px;font-weight:800;">Visa Requirements</div>
+            <div style="font-size:9px;color:var(--sub);">Complete checklist for your destination</div>
+          </div>
+
+          <!-- Country selector -->
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:6px;">Destination</div>
+            <div class="cc">
+              <div class="cflag">🇺🇸</div>
+              <div>
+                <div class="cname">United States</div>
+                <div class="cmeta">B1/B2 Tourist Visa</div>
+              </div>
+              <div class="chv"></div>
+            </div>
+          </div>
+
+          <!-- Requirements checklist -->
+          <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:6px;">Required Documents</div>
+
+          <div class="card" style="margin-bottom:8px;">
+            <div class="rst" style="gap:10px;margin-bottom:6px;">
+              <div style="width:24px;height:24px;background:#D4EDDA;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;">✓</div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Valid Passport</div>
+                <div style="font-size:9px;color:var(--sub);">Must be valid for at least 6 months beyond intended stay</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:8px;">
+            <div class="rst" style="gap:10px;margin-bottom:6px;">
+              <div style="width:24px;height:24px;background:#D4EDDA;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;">✓</div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">DS-160 Form</div>
+                <div style="font-size:9px;color:var(--sub);">Completed online application form with confirmation</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:8px;">
+            <div class="rst" style="gap:10px;margin-bottom:6px;">
+              <div style="width:24px;height:24px;background:#FFF3CD;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;">!</div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Appointment Letter</div>
+                <div style="font-size:9px;color:var(--sub);">Schedule interview at US embassy/consulate</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:8px;">
+            <div class="rst" style="gap:10px;margin-bottom:6px;">
+              <div style="width:24px;height:24px;background:#FFE0E0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;">✗</div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Bank Statements</div>
+                <div style="font-size:9px;color:var(--sub);">Last 6 months showing sufficient funds</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="rst" style="gap:10px;margin-bottom:6px;">
+              <div style="width:24px;height:24px;background:#FFE0E0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;">✗</div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Hotel Booking</div>
+                <div style="font-size:9px;color:var(--sub);">Confirmed accommodation for entire stay</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="rst" style="gap:8px;margin-top:16px;">
+            <div class="bs" style="flex:1;">Download Checklist</div>
+            <div class="bp" style="flex:1;">Book Appointment</div>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Requirements</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Docs</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Visa Requirements</div>
+    </div>
+  </div>
+</div>
+
+<!-- 18 · Multi-Citizenship Setup -->
+<div class="section" id="citizenship">
+  <div class="sec-label">18 · Multi-Citizenship Setup</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="rst" style="margin-bottom:16px;">
+            <div style="font-size:16px;font-weight:800;">Citizenship</div>
+            <div style="font-size:9px;color:var(--sub);">Select all nationalities that apply to you</div>
+          </div>
+
+          <!-- Current citizenships -->
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:8px;">Your Citizenship(s)</div>
+            
+            <div class="cc" style="margin-bottom:6px;">
+              <div class="cflag">🇮🇳</div>
+              <div>
+                <div class="cname">India</div>
+                <div class="cmeta">Primary Citizenship</div>
+              </div>
+              <div class="tag tg-dk">Active</div>
+            </div>
+
+            <div class="cc">
+              <div class="cflag">🇬🇧</div>
+              <div>
+                <div class="cname">United Kingdom</div>
+                <div class="cmeta">Permanent Resident</div>
+              </div>
+              <div class="tag tg-s">Active</div>
+            </div>
+          </div>
+
+          <!-- Add citizenship -->
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:8px;">Add Citizenship</div>
+            
+            <div class="inp" style="margin-bottom:8px;">Search countries...</div>
+            
+            <div class="cc" style="margin-bottom:6px;">
+              <div class="cflag">🇺🇸</div>
+              <div>
+                <div class="cname">United States</div>
+                <div class="cmeta">Click to add</div>
+              </div>
+            </div>
+
+            <div class="cc" style="margin-bottom:6px;">
+              <div class="cflag">🇨🇦</div>
+              <div>
+                <div class="cname">Canada</div>
+                <div class="cmeta">Click to add</div>
+              </div>
+            </div>
+
+            <div class="cc">
+              <div class="cflag">🇦🇺</div>
+              <div>
+                <div class="cname">Australia</div>
+                <div class="cmeta">Click to add</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Citizenship benefits -->
+          <div class="card">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:8px;">Benefits</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.5;">
+              Multiple citizenships unlock additional visa options and simplified travel. We'll show you relevant requirements based on all your nationalities.
+            </div>
+          </div>
+
+          <div class="bp" style="margin-top:16px;">Save Changes</div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Citizenship</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Family</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Multi-Citizenship</div>
+    </div>
+  </div>
+</div>
+
+<!-- 19 · Family Member Management -->
+<div class="section" id="family">
+  <div class="sec-label">19 · Family Member Management</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="rst" style="margin-bottom:16px;">
+            <div style="font-size:16px;font-weight:800;">Family Members</div>
+            <div style="font-size:9px;color:var(--sub);">Manage travelers in your group</div>
+          </div>
+
+          <!-- Family members list -->
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:8px;">Your Family</div>
+            
+            <div class="cc" style="margin-bottom:6px;">
+              <div class="av"></div>
+              <div>
+                <div class="cname">Arjun Mehta</div>
+                <div class="cmeta">You · Primary Applicant</div>
+              </div>
+              <div class="tag tg-dk">Adult</div>
+            </div>
+
+            <div class="cc" style="margin-bottom:6px;">
+              <div class="av"></div>
+              <div>
+                <div class="cname">Priya Mehta</div>
+                <div class="cmeta">Spouse · 32 years old</div>
+              </div>
+              <div class="rst" style="gap:6px;">
+                <div class="tag tg-s">Adult</div>
+                <div class="chv"></div>
+              </div>
+            </div>
+
+            <div class="cc">
+              <div class="av"></div>
+              <div>
+                <div class="cname">Aryan Mehta</div>
+                <div class="cmeta">Son · 8 years old</div>
+              </div>
+              <div class="rst" style="gap:6px;">
+                <div class="tag tg-w">Child</div>
+                <div class="chv"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add family member -->
+          <div class="bp" style="margin-bottom:12px;">+ Add Family Member</div>
+
+          <!-- Family member details (when editing) -->
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Add Family Member</div>
+            
+            <div class="inplb">Full Name</div>
+            <div class="inp" style="margin-bottom:8px;">Enter full name</div>
+            
+            <div class="inplb">Relationship</div>
+            <div class="chips exclusive" style="margin-bottom:8px;">
+              <div class="chip">Spouse</div>
+              <div class="chip">Child</div>
+              <div class="chip">Parent</div>
+              <div class="chip">Sibling</div>
+            </div>
+            
+            <div class="inplb">Date of Birth</div>
+            <div class="inp" style="margin-bottom:8px;">Select date</div>
+            
+            <div class="inplb">Passport Number</div>
+            <div class="inp" style="margin-bottom:8px;">Enter passport number</div>
+            
+            <div class="rst" style="gap:8px;">
+              <div class="bs" style="flex:1;">Cancel</div>
+              <div class="bp" style="flex:1;">Save Member</div>
+            </div>
+          </div>
+
+          <!-- Family benefits -->
+          <div class="card">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:8px;">Group Benefits</div>
+            <div style="font-size:9px;color:var(--sub);line-height:1.5;">
+              Adding family members allows you to check visa requirements for your entire group, book appointments together, and get family-specific recommendations.
+            </div>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Citizenship</div></div>
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Family</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Family Management</div>
+    </div>
+  </div>
+</div>
+
+<!-- 20 · Alert Subscription -->
+<div class="section" id="alerts">
+  <div class="sec-label">20 · Alert Subscription</div>
+  <div class="row">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="rst" style="margin-bottom:16px;">
+            <div style="font-size:16px;font-weight:800;">Slot Alerts</div>
+            <div style="font-size:9px;color:var(--sub);">Get notified when appointment slots open</div>
+          </div>
+
+          <!-- Current alerts -->
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:8px;">Active Alerts</div>
+            
+            <div class="cc" style="margin-bottom:6px;">
+              <div class="cflag">🇺🇸</div>
+              <div>
+                <div class="cname">US Embassy - Mumbai</div>
+                <div class="cmeta">B1/B2 Visa · Active</div>
+              </div>
+              <div class="tag tg-s">Pro</div>
+            </div>
+
+            <div class="cc">
+              <div class="cflag">🇬🇧</div>
+              <div>
+                <div class="cname">UK Visa Centre - Delhi</div>
+                <div class="cmeta">Student Visa · Active</div>
+              </div>
+              <div class="tag tg-s">Pro</div>
+            </div>
+          </div>
+
+          <!-- Alert settings -->
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:8px;">Alert Preferences</div>
+            
+            <div class="pi">
+              <div class="rst">
+                <div class="pico"></div>
+                <span style="font-size:10.5px;">Instant Notifications</span>
+              </div>
+              <div class="tog-on"></div>
+            </div>
+            
+            <div class="pi">
+              <div class="rst">
+                <div class="pico"></div>
+                <span style="font-size:10.5px;">Email Alerts</span>
+              </div>
+              <div class="tog-on"></div>
+            </div>
+            
+            <div class="pi">
+              <div class="rst">
+                <div class="pico"></div>
+                <span style="font-size:10.5px;">SMS Alerts</span>
+              </div>
+              <div class="tog-off"></div>
+            </div>
+          </div>
+
+          <!-- Pricing -->
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:8px;">Pricing</div>
+            
+            <div class="cp-row">
+              <div class="cp-met">Basic Plan</div>
+              <div class="cp-col">
+                <div class="cp-val">Free</div>
+                <div class="cp-lab">1 alert</div>
+              </div>
+            </div>
+            
+            <div class="cp-row">
+              <div class="cp-met">Pro Plan</div>
+              <div class="cp-col">
+                <div class="cp-val">₹499/month</div>
+                <div class="cp-lab">Unlimited alerts</div>
+              </div>
+            </div>
+            
+            <div class="cp-row">
+              <div class="cp-met">Premium Plan</div>
+              <div class="cp-col">
+                <div class="cp-val">₹999/month</div>
+                <div class="cp-lab">Priority + VIP slots</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upgrade prompt -->
+          <div class="card" style="background:#FFF8E6;border-color:#F4D87A;">
+            <div style="font-size:11px;font-weight:700;margin-bottom:4px;">Upgrade to Pro</div>
+            <div style="font-size:9px;color:#7A5C00;line-height:1.4;margin-bottom:8px;">Get unlimited slot alerts and priority notifications when appointments open up.</div>
+            <div class="bp" style="background:#F4D87A;color:#7A5C00;">Upgrade Now - ₹499/month</div>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Home</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Explore</div></div>
+          <div class="bi bi-center"><div class="bico"><div class="bdot"></div></div><div class="blab">Eligibility</div></div>
+          <div class="bi"><div class="bico on"><div class="bdot"></div></div><div class="blab on">Alerts</div></div>
+          <div class="bi"><div class="bico"><div class="bdot"></div></div><div class="blab">Profile</div></div>
+        </div>
+      </div>
+      <div class="plabel">Alert Subscription</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Navigation
+function show(id, btn) {
+  // Hide all sections
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.np').forEach(b => {
+    b.classList.remove('on');
+    b.setAttribute('aria-selected', 'false');
+    b.setAttribute('tabindex', '-1');
+  });
+  
+  // Show target section
+  const section = document.getElementById(id);
+  if (section) {
+    section.classList.add('on');
+    section.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+  
+  // Update active tab
+  if (btn) {
+    btn.classList.add('on');
+    btn.setAttribute('aria-selected', 'true');
+    btn.setAttribute('tabindex', '0');
+    btn.setAttribute('aria-current', 'page');
+    btn.focus();
+    
+    // Scroll tab into view
+    setTimeout(() => {
+      btn.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center'
+      });
+    }, 100);
+  }
+}
+
+// Navigation enhancements
+function initNavigation() {
+  const navPills = document.querySelector('.nav-pills');
+  const activeTab = document.querySelector('.np.on');
+  
+  // Scroll active tab into view on load
+  if (activeTab && navPills) {
+    setTimeout(() => {
+      activeTab.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center'
+      });
+    }, 100);
+  }
+  
+  // Add ARIA labels and roles
+  document.querySelectorAll('.np').forEach((btn, index) => {
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', btn.classList.contains('on'));
+    btn.setAttribute('tabindex', btn.classList.contains('on') ? '0' : '-1');
+    btn.setAttribute('aria-controls', btn.onclick.toString().match(/'([^']+)'/)[1]);
+  });
+  
+  // Update ARIA when tabs change
+  document.querySelectorAll('.np').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.np').forEach(b => {
+        b.setAttribute('aria-selected', 'false');
+        b.setAttribute('tabindex', '-1');
+      });
+      this.setAttribute('aria-selected', 'true');
+      this.setAttribute('tabindex', '0');
+    });
+  });
+}
+
+// Filter interactions
+function initFilters() {
+  document.querySelectorAll('.filter-label').forEach(label => {
+    label.addEventListener('click', function(e) {
+      e.preventDefault();
+      const group = this.closest('.filter-group');
+      const options = group.querySelector('.filter-options');
+      const toggle = this.querySelector('.filter-toggle');
+      
+      options.classList.toggle('collapsed');
+      toggle.classList.toggle('open');
+      
+      // Accessibility
+      const isExpanded = !options.classList.contains('collapsed');
+      this.setAttribute('aria-expanded', isExpanded);
+    });
+  });
+
+  // Chip filter selection
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', function(e) {
+      e.preventDefault();
+      const container = this.closest('.chips');
+      if (container && container.classList.contains('exclusive')) {
+        container.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+      }
+      this.classList.toggle('on');
+      this.setAttribute('aria-pressed', this.classList.contains('on'));
+    });
+    
+    // Make chips focusable
+    chip.setAttribute('tabindex', '0');
+    chip.setAttribute('role', 'button');
+  });
+}
+
+// Tab switching
+function initTabs() {
+  document.querySelectorAll('.tab').forEach((tab, idx) => {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-selected', tab.classList.contains('on'));
+    tab.addEventListener('click', function(e) {
+      e.preventDefault();
+      const group = this.closest('.tabs');
+      group.querySelectorAll('.tab').forEach(t => {
+        t.classList.remove('on');
+        t.setAttribute('aria-selected', 'false');
+      });
+      this.classList.add('on');
+      this.setAttribute('aria-selected', 'true');
+    });
+  });
+}
+
+// Button interactions  
+function initButtons() {
+  document.querySelectorAll('.bp, .bs, .bo, button').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      if (!this.classList.contains('disabled')) {
+        this.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+          this.style.transform = '';
+        }, 200);
+      }
+    });
+
+    btn.addEventListener('mouseenter', function() {
+      if (!this.classList.contains('disabled')) {
+        this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+      }
+    });
+
+    btn.addEventListener('mouseleave', function() {
+      this.style.boxShadow = '';
+    });
+    
+    // Ensure proper aria-disabled
+    if (this.classList.contains('disabled')) {
+      this.setAttribute('aria-disabled', 'true');
+    }
+  });
+}
+
+// Card interactions
+function initCards() {
+  document.querySelectorAll('.card').forEach(card => {
+    if (!card.classList.contains('disabled')) {
+      card.setAttribute('role', 'article');
+      card.addEventListener('click', function() {
+        // Handle card clicks
+      });
+    }
+  });
+}
+
+// Input interactions
+function initInputs() {
+  document.querySelectorAll('.inp, input').forEach(inp => {
+    inp.addEventListener('focus', function() {
+      this.style.borderColor = 'var(--accent)';
+    });
+
+    inp.addEventListener('blur', function() {
+      this.style.borderColor = 'transparent';
+    });
+  });
+
+  // OTP inputs
+  document.querySelectorAll('.otp').forEach((input, idx) => {
+    input.addEventListener('input', function(e) {
+      if (this.value.length > 1) {
+        this.value = this.value.slice(-1);
+      }
+      if (this.value && idx < 5) {
+        document.querySelectorAll('.otp')[idx + 1].focus();
+      }
+    });
+
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Backspace' && !this.value && idx > 0) {
+        document.querySelectorAll('.otp')[idx - 1].focus();
+      }
+    });
+    
+    input.setAttribute('aria-label', `OTP digit ${idx + 1}`);
+  });
+}
+
+// Rating/Score interactions
+function initScores() {
+  document.querySelectorAll('.score-c').forEach(score => {
+    score.addEventListener('mouseenter', function() {
+      this.style.transform = 'scale(1.05)';
+    });
+
+    score.addEventListener('mouseleave', function() {
+      this.style.transform = 'scale(1)';
+    });
+  });
+}
+
+// Toggle interactions
+function initToggles() {
+  document.querySelectorAll('.tog-on, .tog-off').forEach(toggle => {
+    toggle.setAttribute('role', 'switch');
+    const isOn = toggle.classList.contains('tog-on');
+    toggle.setAttribute('aria-checked', isOn);
+    
+    toggle.addEventListener('click', function(e) {
+      e.preventDefault();
+      this.classList.toggle('tog-on');
+      this.classList.toggle('tog-off');
+      const newState = this.classList.contains('tog-on');
+      this.setAttribute('aria-checked', newState);
+    });
+  });
+}
+
+// Modal interactions
+function initModals() {
+  document.querySelectorAll('.modal-bg').forEach(modal => {
+    modal.setAttribute('role', 'dialog');
+    modal.addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.style.display = 'none';
+      }
+    });
+    
+    // Close on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        modal.style.display = 'none';
+      }
+    });
+  });
+}
+
+// Accessibility - keyboard navigation
+document.addEventListener('keydown', function(e) {
+  // Tab navigation between sections
+  if (e.ctrlKey && e.key === 'ArrowRight') {
+    const buttons = document.querySelectorAll('.np');
+    const active = document.querySelector('.np.on');
+    const idx = Array.from(buttons).indexOf(active);
+    if (idx < buttons.length - 1) {
+      buttons[idx + 1].click();
+    }
+  } else if (e.ctrlKey && e.key === 'ArrowLeft') {
+    const buttons = document.querySelectorAll('.np');
+    const active = document.querySelector('.np.on');
+    const idx = Array.from(buttons).indexOf(active);
+    if (idx > 0) {
+      buttons[idx - 1].click();
+    }
+  }
+});
+
+// Initialize all interactions on page load
+document.addEventListener('DOMContentLoaded', function() {
+  initNavigation();
+  initFilters();
+  initTabs();
+  initButtons();
+  initCards();
+  initInputs();
+  initScores();
+  initToggles();
+  initModals();
+
+  // Add hover feedback to list rows
+  document.querySelectorAll('.lrow').forEach(row => {
+    row.addEventListener('mouseenter', function() {
+      this.style.backgroundColor = 'rgba(0,0,0,0.02)';
+    });
+    row.addEventListener('mouseleave', function() {
+      this.style.backgroundColor = '';
+    });
+  });
+
+  // Announce page loaded to screen readers
+  const announcement = document.createElement('div');
+  announcement.setAttribute('role', 'status');
+  announcement.setAttribute('aria-live', 'polite');
+  announcement.textContent = 'VisaPath application loaded';
+  announcement.style.position = 'absolute';
+  announcement.style.left = '-10000px';
+  document.body.appendChild(announcement);
+});
+
+// Simulate form submission with better feedback
+function submitForm(btnElement) {
+  if (btnElement.classList.contains('disabled')) return;
+  
+  // Add loading state
+  const originalText = btnElement.textContent;
+  btnElement.classList.add('disabled');
+  btnElement.setAttribute('aria-busy', 'true');
+  btnElement.innerHTML = '<span class="spinner"></span>';
+  
+  // Simulate processing
+  setTimeout(() => {
+    btnElement.classList.remove('disabled');
+    btnElement.setAttribute('aria-busy', 'false');
+    btnElement.textContent = originalText;
+    
+    // Show success feedback with accessible announcement
+    const statusDiv = document.createElement('div');
+    statusDiv.setAttribute('role', 'status');
+    statusDiv.setAttribute('aria-live', 'polite');
+    statusDiv.textContent = 'Action completed successfully!';
+    statusDiv.style.position = 'absolute';
+    statusDiv.style.left = '-10000px';
+    document.body.appendChild(statusDiv);
+  }, 2000);
+}
+
+// Filter country list (example for Explorer)
+function filterCountries(filterType, filterValue) {
+  const countries = document.querySelectorAll('.cc');
+  let visibleCount = 0;
+  
+  countries.forEach(country => {
+    let show = true;
+    
+    if (filterType === 'status' && filterValue !== 'all') {
+      const status = country.getAttribute('data-status');
+      show = status === filterValue;
+    }
+    
+    country.style.display = show ? '' : 'none';
+    if (show) {
+      country.style.animation = 'fadeIn 0.3s ease';
+      visibleCount++;
+    }
+  });
+  
+  // Announce filter results
+  const announcement = document.querySelector('[role="status"]');
+  if (announcement) {
+    announcement.textContent = `Showing ${visibleCount} results`;
+  }
+}
+
+// Make buttons more accessible
+document.querySelectorAll('button, div[role="button"]').forEach(el => {
+  el.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      this.click();
+    }
+  });
+});
+
+// Add skip to main content link
+function addSkipLink() {
+  const skip = document.createElement('a');
+  skip.href = '#main-content';
+  skip.textContent = 'Skip to main content';
+  skip.style.position = 'absolute';
+  skip.style.top = '-40px';
+  skip.style.left = '0';
+  skip.style.background = 'var(--accent)';
+  skip.style.color = 'var(--surface)';
+  skip.style.padding = '8px';
+  skip.style.textDecoration = 'none';
+  skip.style.zIndex = '100';
+  skip.onFocus = function() { this.style.top = '0'; };
+  skip.onBlur = function() { this.style.top = '-40px'; };
+  document.body.insertBefore(skip, document.body.firstChild);
+}
+addSkipLink();
+</script>
+</body>
+</html>
